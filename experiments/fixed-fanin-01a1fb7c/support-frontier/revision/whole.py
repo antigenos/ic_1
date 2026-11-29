@@ -65,23 +65,24 @@ def post(source,variants,abc,directory):
         panels.append([count for count,_ in obs[1:]])
     return dict(arms=records,panels=panels)
 
-def evaluate(group,name,abc,iscas,folder,epfl,profiled):
+def evaluate(group,name,abc,iscas,folder,epfl,profiled,uniform_results=FRONT/'evidence/epfl',
+             profiled_results=FRONT/'evidence/transfer',cpu=24):
     start=time.perf_counter()
     folder.mkdir(parents=True,exist_ok=False)
     if group=='iscas85':
         source,provenance=external_input(iscas,name,abc,folder)
         raw=source.read_bytes()
         git_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
-        uniform=case(source,git_blob,abc,folder)
+        uniform=case(source,git_blob,abc,folder,cpu)
         previous=folder/'uniform.json'
         previous.write_text(json.dumps(uniform))
-        training=run(source,abc,folder,previous)
+        training=run(source,abc,folder,previous,cpu)
         trained=folder
     else:
         source=epfl/group/(name+'.aig')
         provenance=dict(git_revision='82d8cc6910419298e713a46644ed59fd3df53038')
-        uniform=json.loads((FRONT/'evidence/epfl'/(name+'.json')).read_text())
-        training=json.loads((FRONT/'evidence/transfer'/(name+'.json')).read_text())
+        uniform=json.loads((uniform_results/(name+'.json')).read_text())
+        training=json.loads((profiled_results/(name+'.json')).read_text())
         trained=profiled
     assert digest(source)==uniform['input_sha256']==training['source_sha256']
     variants=[source]
@@ -103,6 +104,8 @@ if __name__=='__main__':
     p.add_argument('--iscas',type=Path,default=ROOT/'.local/revision-iscas')
     p.add_argument('--epfl',type=Path,default=ROOT/'.local/epfl-inputs')
     p.add_argument('--profiled',type=Path,default=ROOT/'.local/epfl-frontier-profiled')
+    p.add_argument('--uniform-results',type=Path,default=FRONT/'evidence/epfl')
+    p.add_argument('--profiled-results',type=Path,default=FRONT/'evidence/transfer')
     p.add_argument('--cpu',type=int,default=24)
     p.add_argument('--design')
     args=p.parse_args()
@@ -116,6 +119,7 @@ if __name__=='__main__':
         file=args.output/(name+'.json')
         if file.exists():
             continue
-        result=evaluate(group,name,args.abc.resolve(),args.iscas,args.work.resolve()/name,args.epfl,args.profiled)
+        result=evaluate(group,name,args.abc.resolve(),args.iscas,args.work.resolve()/name,args.epfl,args.profiled,
+                        args.uniform_results,args.profiled_results,args.cpu)
         file.write_text(json.dumps(result,indent=2)+'\n')
         print(name,result['cuts'],round(result['wall_s'],2),flush=True)

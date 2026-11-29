@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-29",
+  "original_data_commit": "d5685d7e38b5d1cdfef16fa7fdeb9a76cf76629e",
+  "pre_review_commit": "0470624db5936e09264bd3a0d0059556f0d23e60",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "suites": {
+    "epfl": {
+      "designs": [
+        "adder",
+        "arbiter",
+        "bar",
+        "cavlc",
+        "ctrl",
+        "dec",
+        "div",
+        "hyp",
+        "i2c",
+        "int2float",
+        "log2",
+        "max",
+        "mem_ctrl",
+        "multiplier",
+        "priority",
+        "router",
+        "sin",
+        "sqrt",
+        "square",
+        "voter"
+      ],
+      "three_arm_cec_passes": 60,
+      "post_panel_counts_equal": 480,
+      "post_aig_connectivity_matches": 60,
+      "sum_cec_wall_seconds": 163.664
+    },
+    "iscas85": {
+      "designs": [
+        "c1355",
+        "c17",
+        "c1908",
+        "c2670",
+        "c3540",
+        "c432",
+        "c499",
+        "c5315",
+        "c6288",
+        "c7552",
+        "c880"
+      ],
+      "three_arm_cec_passes": 33,
+      "post_panel_counts_equal": 264,
+      "post_aig_connectivity_matches": 33,
+      "sum_cec_wall_seconds": 31.969
+    }
+  },
+  "supplement_checks": {
+    "generated_cuts": 15,
+    "cut_truth_witnesses": 45,
+    "calibration_and_heldout_counts_replayed": 540,
+    "freshly_recognized_complete_general_searches": 15,
+    "split_checks": 7875,
+    "standalone_general_recertification": "max-891",
+    "extracted_full_pipeline_smoke": [
+      "router",
+      "c17"
+    ]
+  },
+  "environment": "Same Windows host and existing fingerprinted ABC executable. Fresh outputs and CEC. Reused pinned upstream files and the local compiler build.",
+  "manuscript_and_archive_sha256": {
+    "frontier.tex": "33f09ed14b40c5f9e875b175c3790db5935e22acc8f6ab27fa2a44f2802450da",
+    "frontier.pdf": "95e132f845eb42cee23e9a0b13b7ce5a7864931e7f02c2372e5185ffec594182",
+    "referee-artifact.zip": "f09a45a6bf0f1b32774ee7e39574be617c519848dbd65567fc13bfdf38678a1e"
+  }
+}

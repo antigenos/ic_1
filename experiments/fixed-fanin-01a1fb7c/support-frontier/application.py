@@ -201,7 +201,7 @@ def check_equivalent(abc,source,variant):
     return dict(wall_s=time.perf_counter()-start,output=run.stdout.strip())
 
 
-def case(source,git_blob,abc,work):
+def case(source,git_blob,abc,work,cpu=24):
     start=time.perf_counter()
     raw=source.read_bytes()
     assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==git_blob
@@ -243,7 +243,7 @@ def case(source,git_blob,abc,work):
             rates[i]+=cost/(1<<(2*n))
         cut_digest.update(f'{root}/{leaves}/{sorted(cone)}/{answer["truth"]}\n'.encode())
     return dict(version=VERSION,input_sha256=digest(source),git_blob=git_blob,
-                cpu=24,abc_sha256=digest(abc),cuts=len(choices),cut_sha256=cut_digest.hexdigest(),
+                cpu=cpu,abc_sha256=digest(abc),cuts=len(choices),cut_sha256=cut_digest.hexdigest(),
                 examined=counts["examined"],eligible=counts["eligible"],widths=dict(strata),
                 area=areas,depth=[v.depth() for v in nets],equivalence=eq,
                 local_uniform_sum=rates,panels=panels,pairs_per_panel=512,wall_s=time.perf_counter()-start)
@@ -254,8 +254,9 @@ def main():
     for arg in ("inputs","git_source","abc","work","out"):
         parser.add_argument(arg,type=Path)
     parser.add_argument("--only",choices=[s for names in DESIGNS.values() for s in names.split()])
+    parser.add_argument("--cpu",type=int,default=24)
     args=parser.parse_args()
-    pin(24)
+    pin(args.cpu)
     args.work.mkdir(parents=True,exist_ok=True)
     args.out.mkdir(parents=True,exist_ok=True)
     listing=subprocess.check_output(["git","-C",str(args.git_source),"ls-tree","-r",VERSION],text=True)
@@ -270,7 +271,7 @@ def main():
                 prior=json.loads(target.read_text())
                 assert prior["git_blob"]==hashes[rel] and prior["version"]==VERSION
                 continue
-            record=case(args.inputs/rel,hashes[rel],args.abc,args.work)
+            record=case(args.inputs/rel,hashes[rel],args.abc,args.work,args.cpu)
             target.write_text(json.dumps(record,indent=2)+"\n")
             print(name,record["cuts"],record["area"],record["depth"],round(record["wall_s"],2),flush=True)
 

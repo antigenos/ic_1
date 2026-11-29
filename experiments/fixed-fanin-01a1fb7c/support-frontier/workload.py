@@ -108,7 +108,7 @@ def packed_network(net,pis,bits):
     return values
 
 
-def run(source,abc,work,previous):
+def run(source,abc,work,previous,cpu=24):
     started=time.perf_counter()
     old=json.loads(previous.read_text())
     assert digest(source)==old["input_sha256"]
@@ -152,7 +152,7 @@ def run(source,abc,work,previous):
         assert obs[0][1]==obs[1][1]==obs[2][1]
         panels.append([x[0] for x in obs])
     return dict(source_sha256=old["input_sha256"],cut_sha256=h.hexdigest(),cuts=len(choices),
-                size_changes=tree_count,sharing_changes=extra_count,cpu=24,areas=areas,depths=depths,
+                size_changes=tree_count,sharing_changes=extra_count,cpu=cpu,areas=areas,depths=depths,
                 training_savings=[saved1,saved2],training_counts=train_totals,
                 panels=panels,pairs_per_panel=1024,equivalence=eq,
                 fit_s=fit_time,total_s=time.perf_counter()-started)
@@ -162,8 +162,9 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser()
     for arg in ("inputs","abc","work","original_results","out"):
         cli.add_argument(arg,type=Path)
+    cli.add_argument("--cpu",type=int,default=24)
     args=cli.parse_args()
-    pin(24)
+    pin(args.cpu)
     args.work.mkdir(parents=True,exist_ok=True)
     args.out.mkdir(parents=True,exist_ok=True)
     for group,names in DESIGNS.items():
@@ -173,6 +174,6 @@ if __name__=="__main__":
                 saved=json.loads(record.read_text())
                 assert saved["source_sha256"]==digest(args.inputs/group/f"{name}.aig")
                 continue
-            data=run(args.inputs/group/f"{name}.aig",args.abc,args.work,args.original_results/f"{name}.json")
+            data=run(args.inputs/group/f"{name}.aig",args.abc,args.work,args.original_results/f"{name}.json",args.cpu)
             record.write_text(json.dumps(data,indent=2)+"\n")
             print(name,data["size_changes"],data["sharing_changes"],data["depths"],round(data["total_s"],2),flush=True)

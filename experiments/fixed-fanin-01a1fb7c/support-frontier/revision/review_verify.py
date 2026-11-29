@@ -131,6 +131,37 @@ def verify_designs(designs):
     print("router pre/post:", [[sum(col) for col in zip(*router[stage], strict=True)] for stage in ("pre","post")])
 
 
+def verify_fresh(data, paths):
+    cuts, epfl, iscas = paths
+    selection = json.loads((cuts/"selection.json").read_bytes())
+    expected = {(r["name"], r["root"]) for r in data["cuts"]}
+    assert selection["widths"] == data["populations"]
+    assert {(name, root) for name, roots in selection["chosen"].items() for root in roots} == expected
+    for r in data["cuts"]:
+        fresh = json.loads((cuts/f"{r['name']}-{r['root']}.json").read_bytes())
+        assert fresh["generic_complete"]
+        for key in ("source_sha256", "arrivals", "truth", "deadline", "arms"):
+            assert fresh[key] == r[key], (r["name"], r["root"], key)
+    for suite, folder in (("epfl", epfl), ("iscas85", iscas)):
+        records = [r for r in data["designs"] if r["suite"] == suite]
+        assert {p.stem for p in folder.glob("*.json")} == {r["design"] for r in records}
+        for r in records:
+            fresh = json.loads((folder/(r["design"] + ".json")).read_bytes())
+            assert fresh["git_revision"] == r["git_revision"]
+            if suite == "iscas85":
+                # ABC-generated AIGER comments include the time and can vary on replay.
+                assert fresh["verilog_sha256"] == r["verilog_sha256"]
+            else:
+                assert fresh["source_sha256"] == r["source_sha256"]
+            for stage in ("pre", "post"):
+                assert fresh[stage]["panels"] == r[stage], (r["design"], stage)
+            arms = fresh["post"]["arms"]
+            assert [a["gates"] for a in arms] == r["areas"]
+            assert [a["depth"] for a in arms] == r["depths"]
+            assert all("Networks are equivalent" in a["cec"]["output"] for a in arms)
+    print("Fresh results match: 15 cuts, 31 designs, 93 CEC reports and 744 post-rewrite panel counts.")
+
+
 def verify_frontier():
     for q, k in [(2, 2), (3, 2), (3, 3), (4, 4)]:
         n = q + k
@@ -152,8 +183,12 @@ def verify_frontier():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--resolve", help="repeat general AIG search for design-root or all, 30 s per cut")
+    cli.add_argument("--fresh", nargs=3, type=Path, metavar=("CUTS", "EPFL", "ISCAS"),
+                     help="compare regenerated output directories to the frozen sample")
     args = cli.parse_args()
     data = json.loads((ROOT/"records.json").read_bytes())
     verify_frontier()
     verify_cuts(data, args.resolve)
     verify_designs(data["designs"])
+    if args.fresh:
+        verify_fresh(data, args.fresh)

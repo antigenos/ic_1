@@ -53,6 +53,7 @@ def package(inputs, target):
             raw = json.loads(path.read_bytes())
             arms = raw["post"]["arms"]
             designs.append(dict(design=raw["design"], suite=suite, source_sha256=raw["source_sha256"],
+                                git_revision=raw["git_revision"], verilog_sha256=raw.get("verilog_sha256"),
                                 pre=raw["pre"]["panels"], post=raw["post"]["panels"],
                                 areas=[a["gates"] for a in arms], depths=[a["depth"] for a in arms],
                                 cec_recorded=["Networks are equivalent" in a["cec"]["output"] for a in arms]))
@@ -63,6 +64,23 @@ def package(inputs, target):
         for filename in ("review_verify.py", "generic.py", "balance.py"):
             archive.write(HERE/filename, filename)
         archive.write(HERE/"REVIEW_ARTIFACT.md", "README.md")
+        archive.write(HERE/"FULL_REPLAY.md", "full/README.md")
+        study = HERE.parent
+        project = study.parents[2]
+        for filename in ("application.py", "workload.py", "audit.py", "run.py", "crosscheck.py",
+                         "verify_pareto.py", "synthesize.py", "correlated.py"):
+            archive.write(study/filename, "full/experiments/study/frontier/" + filename)
+        for filename in ("cuts.py", "whole.py", "generic.py"):
+            archive.write(HERE/filename, "full/experiments/study/frontier/revision/" + filename)
+        archive.write(study.parent/"build.py", "full/experiments/study/build.py")
+        for filename in ("sources.json", "THIRD_PARTY_NOTICES.md", "tools/prepare.py", "tools/windows.mk",
+                         "tools/build_variant.py", "tools/joint_trail.h", "tools/repeat_0189.py",
+                         "tools/run_case.py", "tools/witness.py", "variants/compositions.patch",
+                         "variants/support.patch", "variants/joint-trail.patch", "variants/sat-trail.patch"):
+            archive.write(project/filename, "full/" + filename)
+        for path in sorted((project/"licenses").iterdir()):
+            if path.is_file():
+                archive.write(path, "full/licenses/" + path.name)
 
 
 if __name__ == "__main__":

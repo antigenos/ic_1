@@ -19,7 +19,7 @@ python "$r/cuts.py" .local/epfl-replay .local/new-generic-cuts
 
 ```powershell
 git clone https://github.com/circuitgraph/circuitgraph.git .local/new-iscas
-python "$r/whole.py" epfl .local/new-epfl-work .local/new-epfl-out --epfl .local/epfl-replay --profiled .local/fresh-profiled-aigs --cpu 24
+python "$r/whole.py" epfl .local/new-epfl-work .local/new-epfl-out --epfl .local/epfl-replay --profiled .local/fresh-profiled-aigs --uniform-results .local/fresh-uniform-results --profiled-results .local/fresh-profiled-results --cpu 24
 python "$r/whole.py" iscas85 .local/new-iscas-work .local/new-iscas-out --iscas .local/new-iscas --cpu 20
 python "$r/timings.py" 0 .local/new-repeats --cpu 0
 python "$r/timings.py" 1 .local/new-repeats --cpu 2
