@@ -61,3 +61,11 @@ python audit_terminal_family.py --summary-csv .local/family-fresh.csv
 这两个函数因返回分值超出既有独立证明范围而被选中核查。独立检查器从四个输入重新枚举严格界 449 以内的 3,727,363 个状态，分别构造出同分电路，并排除所有更便宜的实现。208 个函数与旧界重合部分的下界、各个活动度的状态数全部一致。此离线检查共证明 120 个函数的最优值，其中 25 个超出先前 95 个函数的集合。全族单目标计时仍使用已登记的严格界 433。SAT 全族完成数及仅一方完成的函数将按完整配对汇总。[扩展的独立界限与电路](evidence/constructed-through-448.json)
 
 可用 `python construct_bounds.py audit evidence/constructed-through-448.json --reference evidence/constructed-through-432.json` 复核重合区间和全部见证。从头生成同一证明可用 `python construct_bounds.py build .local/check-449.json --cap 449 --cpu 0`。SAT 逐函数结果导出时，`public_family.py` 可用 `--proofs evidence/constructed-through-448.json` 明确指定独立核验范围。
+
+## SAT 主对照的两次核心分配调整
+
+先前的调度调整把 31 个尚未启动的函数转移到同一个备用核心。第二次调整前，已逐条复核 109 次有效调用。原五个核心持续被其他求解器占用，另两个物理核心在连续 16 次采样中均未被 ABC 占用。旧队列停止派发后，最后一次求解自然结束，全部已启动调用均有结果或先前保留的中断记录。
+
+第二次调整只涉及在受占用核心排队、两个版本均未启动过的 133 个函数。先排除原始中断清单、现有运行目录或历史中断请求中出现过的函数，再对其余函数，按 `SHA256("9720-idle-pairs/" + truth)` 排序，依次循环分配给逻辑核心 28、30、0，分别得到 45、44、44 个配对。核心 0 目前供逐目标冷启动实验使用，监控程序在该实验释放核心后才允许启动 SAT。另 75 个函数沿用前一次分配。每个函数的两版使用相同物理核心、原定先后顺序及 300 秒截止点。主机检查同时识别 ABC、已观测到的另一种本机求解器以及逐目标实验的控制进程。报告保留原分配与转移组统计，并对转移组按核心给出完成数、计入超时的成本和共同完成实例的配对时间比。[调度登记](evidence/family-relief.json)
+
+在本目录运行 `python reserve_plan.py apply-relief .local/family-relief-plan.json` 可还原使用的完整分配。将该清单传给 `family.py` 的 `--manifest` 即可核对主实验的运行和数据归档。

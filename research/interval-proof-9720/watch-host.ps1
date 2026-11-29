@@ -21,7 +21,7 @@ for ($i=0; $i -lt $LaneCpus.Count; $i++) {
 $lastEpoch = 0
 $previousBusy = $null
 do {
-    $observed = @(Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='abc.exe'")
+    $observed = @(Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='abc.exe' OR Name='direct-controlled.exe'")
     $owner = @($observed | Where-Object {
         $_.ProcessId -eq $controllerId -and $_.CommandLine -match '(?:^|[/\\\s"])(?:family\.py[" ]+run\b|terminal_compare\.py(?=[" ]))' -and
         ([DateTimeOffset]$_.CreationDate).ToUnixTimeSeconds() -le $controller.started
@@ -34,7 +34,11 @@ do {
     $busy = @{}
     $ourSolvers = @()
     if ($owner[0].CommandLine -match 'terminal_compare\.py') { $ourSolvers = @($workerIds) }
-    foreach ($item in @($observed | Where-Object Name -eq 'abc.exe')) {
+    $solvers = @($observed | Where-Object {
+        $_.Name -in 'abc.exe','direct-controlled.exe' -or
+        ($_.ProcessId -ne $controllerId -and $_.Name -eq 'python.exe' -and $_.CommandLine -match '(?:^|[/\\\s"])terminal_compare\.py(?=[" ])')
+    })
+    foreach ($item in $solvers) {
         if ($workerIds -contains $item.ParentProcessId) {
             $ourSolvers += [int]$item.ProcessId
             continue

@@ -77,11 +77,14 @@ def main():
     base = json.loads((HERE/"evidence/family-plan.json").read_bytes())
     original_cpu = {c["truth"]: c["cpu"] for c in base["cases"]}
     groups = {"original_assignment": [], "spare_core": []}
+    reassigned_by_cpu = {}
     for case in manifest["cases"]:
         truth = case["truth"]
         pair = {k: indexed[k][truth] for k in "AC"}
         all_pairs.append(pair)
         groups["original_assignment" if case["cpu"] == original_cpu[truth] else "spare_core"].append(pair)
+        if case["cpu"] != original_cpu[truth]:
+            reassigned_by_cpu.setdefault(case["cpu"], []).append(pair)
         flags = set().union(*(exposure(row, samples, epochs) for row in pair.values()))
         starts = [timestamp(row) for row in pair.values()]
         if any(min(starts) < resumed <= max(starts) for resumed in resumes):
@@ -93,6 +96,7 @@ def main():
     counts = Counter(flag for flags in exclusions.values() for flag in flags)
     result = dict(all_pairs=metrics(all_pairs), clear_pairs=metrics(clear),
                   by_assignment={label: metrics(group) for label, group in groups.items()},
+                  reassigned_by_cpu={cpu: metrics(group) for cpu, group in sorted(reassigned_by_cpu.items())},
                   excluded_counts=counts, excluded_pairs=exclusions)
     print(json.dumps(result, indent=2))
 
