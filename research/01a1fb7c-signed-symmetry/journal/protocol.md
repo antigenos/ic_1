@@ -1,0 +1,6 @@
+# Journal experiment protocol
+
+Frozen comparison: da9850181e065c8657b6296af48ce2306d61bf21. Its 208 classes, 300 s cold cutoffs and all historical observations stay in the main table. The new experiments answer different questions.
+
+1. Run the released prefix enumerator from an empty state at budgets 580 and 600, each once, on the same pinned logical CPU (12). Verify every returned circuit; require equality for all earlier finite optima. Stop an individual run if it reaches 48 million states. Report elapsed time separately from the earlier cold protocol. No new certificate is credited for an interrupted enumeration. Anticipated combined time 5–12 minutes.
+2. Before inspecting cut results, select six EPFL AIGs: adder, multiplier, barrel shifter, decoder, priority encoder, router. Use the original published four-input optimum library at 560. Select disjoint fanout-closed four-leaf cones deterministically. Compare unchanged network, activity-optimal formula when certified and activity-optimal DAG on matched cones. Verify primary outputs with ABC combinational equivalence checking. Measure ideal uniform local truth-table cost and functional node transitions under the same fixed pseudorandom primary-input pairs. Report all circuits, eligibility, gates and unfavorable examples. No delay, load, glitch or silicon energy claim. Estimated runs 2–15 minutes.
