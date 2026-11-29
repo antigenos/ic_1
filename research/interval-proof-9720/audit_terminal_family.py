@@ -10,6 +10,7 @@ from statistics import median
 import subprocess
 from zipfile import ZipFile
 
+from public_family import read_native_csv
 from terminal_compare import HERE, MODULES, PLAN, TERMINAL_REVISION, checked_answer, holdout_plan, terminal_family_plan
 
 FIELDS = ("truth", "origin", "outcome", "capped_elapsed_s", "budget_cost_s", "optimum", "gates")
@@ -91,7 +92,37 @@ def summarize_results(results, complete):
     return summary
 
 
-def summarize_csv(path, session_starts=None):
+def compare_native(rows, source):
+    arms, expected = read_native_csv(source)
+    terminal = {row["truth"]: row for row in rows}
+    if set(terminal) != expected or any(set(group) != expected for group in arms.values()):
+        raise ValueError("Both full experiments must cover every registered truth table")
+    comparisons = {}
+    for arm, group in arms.items():
+        common = 0
+        terminal_only, native_only_bound, native_only_timeout = [], [], []
+        for truth, (outcome, _, activity) in sorted(group.items()):
+            row = terminal[truth]
+            if outcome == "timeout":
+                if row["outcome"] == "independently_optimal":
+                    terminal_only.append(truth)
+            elif row["outcome"] == "independently_optimal":
+                if int(activity) != row["optimum"]:
+                    raise ValueError(f"Conflicting returned optima for {truth} {arm}")
+                common += 1
+            elif row["outcome"] == "no_solution_below_cap":
+                if int(activity) < 433:
+                    raise ValueError(f"Native circuit contradicts the independent lower bound for {truth} {arm}")
+                native_only_bound.append(truth)
+            else:
+                native_only_timeout.append(truth)
+        comparisons[arm] = dict(common=common, terminal_only=terminal_only,
+                                native_only_terminal_proved_lower_bound=native_only_bound,
+                                native_only_terminal_timed_out=native_only_timeout)
+    return comparisons
+
+
+def summarize_csv(path, session_starts=None, native=None):
     bounds = json.loads((HERE / "evidence/constructed-through-432.json").read_bytes())["bounds"]
     expected = bounds["lower_bounds"]
     origins = {truth: "new" for truth in expected}
@@ -126,6 +157,8 @@ def summarize_csv(path, session_starts=None):
                 raise ValueError(f"Invalid unresolved outcome for {truth}")
         row.update(capped_elapsed_s=elapsed, budget_cost_s=cost)
     summary = summarize_results(rows, complete=True)
+    if native is not None:
+        summary["native_rerun_comparisons"] = compare_native(rows, native)
     if session_starts is not None:
         plan = terminal_family_plan(bounds, remaining=not fresh)
         if sorted(set(session_starts)) != session_starts or any(i < 2 or i > len(plan) for i in session_starts):
@@ -150,18 +183,19 @@ if __name__=="__main__":
     mode.add_argument("--full",type=Path,help="Audit one fresh 208-function raw run")
     mode.add_argument("--summary-csv",type=Path,help="Recompute statistics from a complete public CSV")
     cli.add_argument("--remaining",type=Path)
+    cli.add_argument("--native-csv", type=Path, help="Compare two complete public native arms with --summary-csv")
     cli.add_argument("--session-starts", type=int, nargs="+",
                      help="With --summary-csv, give the first trial number after each restart in the new-run sequence")
     cli.add_argument("--output",type=Path)
     args=cli.parse_args()
-    if args.session_starts and not args.summary_csv:
-        cli.error("--session-starts requires --summary-csv")
+    if (args.session_starts or args.native_csv) and not args.summary_csv:
+        cli.error("--session-starts and --native-csv require --summary-csv")
     if (args.full or args.summary_csv) and (args.pilot or args.holdout or args.remaining):
         cli.error("Choose a fresh run, a public CSV, or the original paired panels")
     if args.summary_csv:
         if args.output:
             cli.error("--summary-csv prints the statistics and takes no output CSV")
-        print(json.dumps(summarize_csv(args.summary_csv, args.session_starts),indent=2))
+        print(json.dumps(summarize_csv(args.summary_csv, args.session_starts, args.native_csv),indent=2))
         raise SystemExit(0)
     if not args.full and (not args.pilot or not args.holdout):
         cli.error("The combined audit requires both prior panel files")

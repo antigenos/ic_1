@@ -50,7 +50,7 @@ def measurements(source, proof_path=None):
                    independently_proved_optimum=proved, reused_trial=int(truth in reused_cases))
 
 
-def summarize_csv(source):
+def read_native_csv(source):
     plan = json.loads((HERE / "evidence/family-plan.json").read_bytes())
     expected = {c["truth"] for c in plan["cases"]}
     solved = "returned_verified_witness"
@@ -71,9 +71,17 @@ def summarize_csv(source):
             if outcome == solved:
                 if not row["activity"].isdigit() or not row["gate_count"].isdigit() or int(row["gate_count"]) == 0:
                     raise ValueError(f"Missing circuit results for {truth} {method}")
+            elif elapsed < cap - 0.05:
+                raise ValueError(f"Timeout recorded before the time limit for {truth} {method}")
             elif row["activity"] or row["gate_count"] or row["independently_proved_optimum"] != "0":
                 raise ValueError(f"Unexpected circuit result for a timeout: {truth} {method}")
             arms[method][truth] = (outcome, elapsed, row["activity"])
+    return arms, expected
+
+
+def summarize_csv(source):
+    arms, expected = read_native_csv(source)
+    solved = "returned_verified_witness"
     per_arm = {}
     for method, group in arms.items():
         per_arm[method] = dict(trials=len(group), completed=sum(r[0] == solved for r in group.values()),
