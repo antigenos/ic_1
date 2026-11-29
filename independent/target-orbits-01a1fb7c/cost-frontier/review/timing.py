@@ -30,11 +30,31 @@ def cpu_seconds(child):
 def save(path,obj):
     path.write_text(json.dumps(obj,indent=2)+'\n')
 
-def run(out, bindir, cpu):
+def run(out, bindir, cpu, from_source):
     pin(cpu)
     out.mkdir(parents=True,exist_ok=True)
     ref=json.loads((ROOT/'evidence/residual-projected/audit.json').read_text())['targets']
     expected={r['truth']:r['upper'] for r in ref}
+    if from_source:
+        bindir=out.parent/(out.name+'-binaries')
+        bindir.mkdir(exist_ok=True)
+        flags=['g++','-std=c++20','-O3','-DNDEBUG','-march=x86-64-v2','-static']
+        sources={s:digest(ROOT/s) for s in ('direct.cpp','frontier.cpp','refine.cpp')}
+        compiler=subprocess.check_output(['g++','--version'],text=True).splitlines()[0]
+        receipt=bindir/'build.json'
+        if receipt.exists():
+            prior=json.loads(receipt.read_text())
+            if prior['sources']!=sources or prior['flags']!=flags or prior['compiler']!=compiler:
+                raise RuntimeError('different inputs in the existing build directory')
+            if any(digest(bindir/name)!=sha for name,sha in prior['binaries'].items()):
+                raise RuntimeError('existing executable differs from the build manifest')
+        else:
+            binaries={}
+            for name in ('direct','refine'):
+                binary=bindir/(name+'-controlled.exe')
+                subprocess.run([*flags,str(ROOT/(name+'.cpp')),'-o',str(binary)],check=True)
+                binaries[binary.name]=digest(binary)
+            save(receipt,dict(sources=sources,compiler=compiler,flags=flags,binaries=binaries))
     cases=[(f'{i+1:02d}-{mode}',mode,520) for i,mode in enumerate('ABBAABBA')]
     cases += [(f'seed-{seed}','B',seed) for seed in (500,540)]
     for folder,mode,seed in cases:
@@ -51,7 +71,7 @@ def run(out, bindir, cpu):
             switches=['4','662'] if mode=='A' else ['4',str(seed),'auto','projected']
             frozen=ROOT/'evidence'/('matched-direct' if mode=='A' else 'matched-projected')/'result.json'
             binary=digest(exe)
-            if binary!=json.loads(frozen.read_text())['binary']:
+            if not from_source and binary!=json.loads(frozen.read_text())['binary']:
                 raise RuntimeError('different executable from frozen measurement')
             base=dict(command=[exe.name,*switches,table.name],binary=binary,started=stamp(),cpu=cpu,
                       host=platform.platform(),processor=platform.processor())
@@ -77,5 +97,6 @@ if __name__=='__main__':
     p.add_argument('destination',type=Path)
     p.add_argument('--bin',type=Path,default=ROOT.parents[2]/'.local')
     p.add_argument('--cpu',type=int,default=20)
+    p.add_argument('--from-source',action='store_true',help='build both native controls from this checkout')
     a=p.parse_args()
-    run(a.destination,a.bin,a.cpu)
+    run(a.destination,a.bin,a.cpu,a.from_source)
