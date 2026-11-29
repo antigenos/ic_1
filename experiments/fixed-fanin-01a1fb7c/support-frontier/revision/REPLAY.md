@@ -7,14 +7,19 @@ $r = 'experiments/fixed-fanin-01a1fb7c/support-frontier/revision'
 python "$r/audit.py"
 python "$r/balance.py"
 python "$r/check_generic.py" .local/new-independent-check.json
-python "$r/cuts.py" .local/epfl-inputs .local/new-generic-cuts
+```
+
+重建局部和整机结果时，先执行[原研究入口](../README.md)中“整机实验”的命令，生成 `.local/epfl-replay`、`.local/fresh-profiled-aigs` 和预重写结果。下面从仓库根目录使用同一组路径。每轮新运行使用全新的输出目录。
+
+```powershell
+python "$r/cuts.py" .local/epfl-replay .local/new-generic-cuts
 ```
 
 原始 EPFL 的固定提交、训练网表生成命令和归档哈希见[原研究入口](../README.md)。获取 CircuitGraph 原始仓库供外部试验读取，脚本通过完整提交号从 Git 对象读取 11 个 Verilog 文件。提供与源提交一致的原始目录；交付文件只含代码和生成的结果。
 
 ```powershell
 git clone https://github.com/circuitgraph/circuitgraph.git .local/new-iscas
-python "$r/whole.py" epfl .local/new-epfl-work .local/new-epfl-out --cpu 24
+python "$r/whole.py" epfl .local/new-epfl-work .local/new-epfl-out --epfl .local/epfl-replay --profiled .local/fresh-profiled-aigs --cpu 24
 python "$r/whole.py" iscas85 .local/new-iscas-work .local/new-iscas-out --iscas .local/new-iscas --cpu 20
 python "$r/timings.py" 0 .local/new-repeats --cpu 0
 python "$r/timings.py" 1 .local/new-repeats --cpu 2
