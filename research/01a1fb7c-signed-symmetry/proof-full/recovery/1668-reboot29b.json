@@ -1,0 +1,31 @@
+{
+  "reason": "Windows interrupted the process before a completed result",
+  "retained_prefix": 1,
+  "discarded": {
+    "start_utc": "2026-11-29T11:01:39.281090+00:00",
+    "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+    "command": [
+      "abc.exe",
+      "-c",
+      "pexact -I 4 -M 2 1668"
+    ],
+    "timeout_s": 300,
+    "experiment": {
+      "cpu": 4,
+      "arm": "5",
+      "order": 2,
+      "truth": "1668"
+    },
+    "pid": 45964,
+    "child_affinity": [
+      4
+    ],
+    "returncode": 3221225786,
+    "wall_s": 7.154384900000878,
+    "capped_wall_s": 7.154384900000878,
+    "status": "unverified",
+    "reason": "Author search did not report a completed run",
+    "solver_output": "ABC command line: \"pexact -I 4 -M 2 1668\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nPREFIX cap=302 states=218 score=-1\r\nPREFIX cap=366 states=2904 score=-1\r\nPREFIX cap=440 states=55429 score=-1\r\nPREFIX cap=500 states=577078 score=-1\r\n",
+    "solver_log_sha256": "e12d8e7332fe91489f491d4bfabdb4f20feafff451f2ffbdc2ed8acefce4a535"
+  }
+}

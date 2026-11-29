@@ -1,0 +1,251 @@
+{
+  "host_boot_observed_local": "2026-11-29T19:46:25+08:00",
+  "retained": {
+    "family-208": 623,
+    "proof-full": 216
+  },
+  "incomplete": {
+    "family-208": [
+      {
+        "request": {
+          "start_utc": "2026-11-29T11:01:06.549043+00:00",
+          "binary_sha256": "a40a13294f0708af2a0885f774fd318bbf05ace8cdd0b891c4e2a7c909b46854",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 19e1"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 14,
+            "arm": "H",
+            "order": 3,
+            "truth": "19e1"
+          }
+        },
+        "launch": {
+          "pid": 27444,
+          "child_affinity": [
+            14
+          ]
+        },
+        "log_sha256": "4b6a551c5fd2bf13552bcfe02c87d24a8629fab8f8e4e802946a5413af592c7e",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 19e1\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n"
+      }
+    ],
+    "proof-full": [
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:58:15.440779+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 0118"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 12,
+            "arm": "3",
+            "order": 2,
+            "truth": "0118"
+          }
+        },
+        "launch": {
+          "pid": 50196,
+          "child_affinity": [
+            12
+          ]
+        },
+        "log_sha256": "a3e247aab24559cf1b8f65aeb6ca59634ff09de74f3943a6d074278ead265bf6",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 0118\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:58:09.604752+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 0168"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 10,
+            "arm": "3",
+            "order": 2,
+            "truth": "0168"
+          }
+        },
+        "launch": {
+          "pid": 21692,
+          "child_affinity": [
+            10
+          ]
+        },
+        "log_sha256": "6c5bf1c241f4b5338204f652ec95746aab122aa689729949c938ac8949949913",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 0168\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:58:56.862639+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 01bc"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 20,
+            "arm": "3",
+            "order": 1,
+            "truth": "01bc"
+          }
+        },
+        "launch": {
+          "pid": 49492,
+          "child_affinity": [
+            20
+          ]
+        },
+        "log_sha256": "ea9ef263a2115fc11e13ee4e95a1e02c67264bb5e6a2a3b441d42603676a05a8",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 01bc\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:59:14.356897+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 0693"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 8,
+            "arm": "3",
+            "order": 2,
+            "truth": "0693"
+          }
+        },
+        "launch": {
+          "pid": 34152,
+          "child_affinity": [
+            8
+          ]
+        },
+        "log_sha256": "f7b3e6fdc363926e1632f45bda074541684080126b39433f1340b20d241265fd",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 0693\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:58:17.472312+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 0779"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 22,
+            "arm": "5",
+            "order": 1,
+            "truth": "0779"
+          }
+        },
+        "launch": {
+          "pid": 56276,
+          "child_affinity": [
+            22
+          ]
+        },
+        "log_sha256": "ea780797d80fe3a14b8e505b1b8a7f9ece2776aab05c7513ce6b222d8b532394",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 0779\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nPREFIX cap=302 states=218 score=-1\r\nPREFIX cap=366 states=2904 score=-1\r\nPREFIX cap=440 states=55429 score=-1\r\nPREFIX cap=500 states=577078 score=-1\r\nPREFIX cap=560 states=6414113 score=-1\r\nPREFIX author_search_from=562\r\n"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:59:23.966773+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 077a"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 24,
+            "arm": "3",
+            "order": 1,
+            "truth": "077a"
+          }
+        },
+        "launch": {
+          "pid": 55848,
+          "child_affinity": [
+            24
+          ]
+        },
+        "log_sha256": "ef1f40ee4ea7615d08ec983d987add57c052d1b6430259c3b744cd318da634aa",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 077a\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:57:03.070539+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 07f1"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 26,
+            "arm": "3",
+            "order": 1,
+            "truth": "07f1"
+          }
+        },
+        "launch": {
+          "pid": 57096,
+          "child_affinity": [
+            26
+          ]
+        },
+        "log_sha256": "2620fba2d3d92c0155222d5e10d791d97d73ad5594ceed7f630a8dfa1bc42185",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 07f1\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:58:51.932349+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 1683"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 18,
+            "arm": "3",
+            "order": 2,
+            "truth": "1683"
+          }
+        },
+        "launch": {
+          "pid": 604,
+          "child_affinity": [
+            18
+          ]
+        },
+        "log_sha256": "a2e396cd3cbfde1a6df6649893897cb73f9de0530cb8246c6239e53548f2ba53",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 1683\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n"
+      }
+    ]
+  },
+  "terminal_interruptions": [
+    "proof-full/recovery/0196-reboot29b.json",
+    "proof-full/recovery/1668-reboot29b.json"
+  ]
+}
