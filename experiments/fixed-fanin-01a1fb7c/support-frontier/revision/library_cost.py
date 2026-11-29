@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import subprocess
@@ -40,7 +41,9 @@ def main(args):
     name='orbit_oracle' if args.mode=='generate' else 'cost_order_check'
     binary=folder/(name+'.exe')
     start=time.perf_counter()
-    subprocess.run([str(cxx),'-O2','-std=c++17',str(study/(name+'.cpp')),'-o',str(binary)],check=True)
+    env=dict(os.environ,PATH=str(cxx.parent)+os.pathsep+os.environ['PATH'])
+    subprocess.run([str(cxx),'-O2','-std=c++17',os.path.relpath(study/(name+'.cpp'),folder),
+                    '-o',binary.name],cwd=folder,env=env,check=True)
     record=dict(mode=args.mode,build_s=time.perf_counter()-start,cpu=args.cpu,platform=platform.platform(),
                 compiler=subprocess.check_output([str(cxx),'--version'],text=True).splitlines()[0],
                 binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest())
