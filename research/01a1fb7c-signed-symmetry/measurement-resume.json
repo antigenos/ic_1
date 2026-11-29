@@ -1,0 +1,328 @@
+{
+  "process_stop_verified_utc": "2026-11-29T10:30:05.9289426Z",
+  "interrupted": {
+    "family-208": [
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:25:28.038841+00:00",
+          "binary_sha256": "a40a13294f0708af2a0885f774fd318bbf05ace8cdd0b891c4e2a7c909b46854",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 1687"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 20,
+            "arm": "H",
+            "order": 3,
+            "truth": "1687"
+          }
+        },
+        "launch": {
+          "pid": 44192,
+          "child_affinity": [
+            20
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:25:24.218237+00:00",
+          "binary_sha256": "a40a13294f0708af2a0885f774fd318bbf05ace8cdd0b891c4e2a7c909b46854",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 1698"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 6,
+            "arm": "N",
+            "order": 2,
+            "truth": "1698"
+          }
+        },
+        "launch": {
+          "pid": 57012,
+          "child_affinity": [
+            6
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:25:33.015110+00:00",
+          "binary_sha256": "8a9b38bb96df8f8b1a74b9a73e30dd692958de8d6b46d87011710630df89ce6d",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 169b"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 12,
+            "arm": "F",
+            "order": 1,
+            "truth": "169b"
+          }
+        },
+        "launch": {
+          "pid": 49548,
+          "child_affinity": [
+            12
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:25:24.218237+00:00",
+          "binary_sha256": "a40a13294f0708af2a0885f774fd318bbf05ace8cdd0b891c4e2a7c909b46854",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 169e"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 14,
+            "arm": "N",
+            "order": 2,
+            "truth": "169e"
+          }
+        },
+        "launch": {
+          "pid": 57184,
+          "child_affinity": [
+            14
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:29:02.011934+00:00",
+          "binary_sha256": "a40a13294f0708af2a0885f774fd318bbf05ace8cdd0b891c4e2a7c909b46854",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 179a"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 8,
+            "arm": "N",
+            "order": 3,
+            "truth": "179a"
+          }
+        },
+        "launch": {
+          "pid": 3780,
+          "child_affinity": [
+            8
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:28:54.142238+00:00",
+          "binary_sha256": "8a9b38bb96df8f8b1a74b9a73e30dd692958de8d6b46d87011710630df89ce6d",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 17ac"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 10,
+            "arm": "F",
+            "order": 1,
+            "truth": "17ac"
+          }
+        },
+        "launch": {
+          "pid": 14068,
+          "child_affinity": [
+            10
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:25:22.024143+00:00",
+          "binary_sha256": "a40a13294f0708af2a0885f774fd318bbf05ace8cdd0b891c4e2a7c909b46854",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 19e3"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 16,
+            "arm": "N",
+            "order": 1,
+            "truth": "19e3"
+          }
+        },
+        "launch": {
+          "pid": 56872,
+          "child_affinity": [
+            16
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      }
+    ],
+    "proof-full": [
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:28:53.869583+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 012c"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 24,
+            "arm": "3",
+            "order": 2,
+            "truth": "012c"
+          }
+        },
+        "launch": {
+          "pid": 48000,
+          "child_affinity": [
+            24
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:29:54.327169+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 013d"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 4,
+            "arm": "3",
+            "order": 1,
+            "truth": "013d"
+          }
+        },
+        "launch": {
+          "pid": 40256,
+          "child_affinity": [
+            4
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:28:54.117861+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 03db"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 18,
+            "arm": "3",
+            "order": 1,
+            "truth": "03db"
+          }
+        },
+        "launch": {
+          "pid": 53444,
+          "child_affinity": [
+            18
+          ]
+        },
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partial_solver_log": "",
+        "status": "explicit_user_pause_before_result"
+      },
+      {
+        "request": {
+          "start_utc": "2026-11-29T10:25:06.119390+00:00",
+          "binary_sha256": "4141d290dd5ffb13d3b31e26ec2c00207f2c069b7b1378bccaa7b38876bf90e2",
+          "command": [
+            "abc.exe",
+            "-c",
+            "pexact -I 4 -M 2 067a"
+          ],
+          "timeout_s": 300,
+          "experiment": {
+            "cpu": 26,
+            "arm": "5",
+            "order": 1,
+            "truth": "067a"
+          }
+        },
+        "launch": {
+          "pid": 16180,
+          "child_affinity": [
+            26
+          ]
+        },
+        "log_sha256": "954c6eca57d6cecda93443e4d54067adcd50e9a57a88b593c89565ebf0b0732d",
+        "partial_solver_log": "ABC command line: \"pexact -I 4 -M 2 067a\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nPREFIX cap=302 states=218 score=-1\r\nPREFIX cap=366 states=2904 score=-1\r\nPREFIX cap=440 states=55429 score=-1\r\nPREFIX cap=500 states=577078 score=-1\r\nPREFIX cap=560 states=6414113 score=-1\r\nPREFIX author_search_from=562\r\n",
+        "status": "explicit_user_pause_before_result"
+      }
+    ]
+  },
+  "verified_ledger_rows_at_resume": {
+    "family-208": 591,
+    "proof-full": 97
+  },
+  "previous_possible_core_sharing": {
+    "start_utc": "2026-11-29T10:05:06+00:00",
+    "end_utc": "2026-11-29T10:36:01.9244550Z",
+    "cpus": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      14,
+      28,
+      30
+    ],
+    "basis": "A separate host batch started at the beginning of this interval. Its nine worker affinities were observed after the pause. These CPUs are conservatively flagged in this interval. Occupancy during each old measurement was not recorded."
+  },
+  "host_observation": "From restart, a native 3-second sampler enumerated single-core ABC solvers. The public samples retain only UTC time and logical processors where at least two pinned ABC processes were observed. Between samples and outside the observation period, simultaneous use may go undetected. Other applications, non-pinned jobs and system-wide thermal effects are outside this check.",
+  "timing": "Incomplete processes were observed terminated before restarting. Exact individual termination times were not recorded. These 11 requests are preserved separately from accepted results."
+}
