@@ -30,6 +30,8 @@ $nativeCommit = '881eec1dc4878b3e5c81acf35321d0e4a9b93061'
 python "$r/portable.py" $package '@python' "$r/second_env.py" . .local/new-checkout .local/revision-bar.aig $nativeCommit --cpu 24
 python "$r/portable.py" $package '@python' "$r/library_cost.py" generate .local/new-checkout '@cxx' .local/new-library --cpu 22
 python "$r/portable.py" $package '@python' "$r/library_cost.py" prove .local/new-checkout '@cxx' .local/new-library --cpu 16
+curl.exe -fLsS -o .local/revision-mem_ctrl.aig https://raw.githubusercontent.com/lsils/benchmarks/82d8cc6910419298e713a46644ed59fd3df53038/random_control/mem_ctrl.aig
+python "$r/transfer_replay.py" .local/new-checkout .local/new-epfl-work .local/revision-mem_ctrl.aig .local/new-epfl-out .local/new-transfer-check.json
 ```
 
 `portable.py` 将校验过的工具链解压到临时路径，并把其编译器和链接器同时放在搜索路径首位。本次最初使用工作区的中文绝对路径时旧链接器无法定位运行库，另一尝试受临时路径长度限制。成功配置使用普通 Windows 临时目录；失败的构建没有生成计时结果。若选择 Windows 沙箱，路径应足够短且 GNU 工具的进程创建必须可用。源码哈希相同；原环境为 MSYS2 UCRT64 GCC 16.2.0，第二环境使用独立发行的 GCC 14.1.0。目录不能混用预生成的目标文件。

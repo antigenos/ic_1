@@ -1,0 +1,359 @@
+{
+  "commit": "881eec1dc4878b3e5c81acf35321d0e4a9b93061",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "gcc": "gcc (GCC) 14.1.0",
+  "archive_sha256": {
+    "abc.tar.gz": "429976b38bbb15fcc2b78bb30d09fafa075783598714a1894fd01ae7a98deafd",
+    "pexact.tar.gz": "a8ae0d4886154e61c943ec8dc74fd9a9c9d56e74a19231cbe9ffe2c83937174e",
+    "tcjap.tar.gz": "838936449f40336cd6ca36e70951a6296277dec5cec1d91f338b6d5d173cc385"
+  },
+  "prepare_s": 8.960956500000975,
+  "abc_build_s": 413.2629082000003,
+  "abc_sha256": "8dca5eb658948f75396747593817f2727dfbbd892bd3e3aa9d857cc1f3eeda49",
+  "joint_build_s": 14.4803748000013,
+  "cpu": 24,
+  "joint_sha256": "89d28991b59877074ac118dc23ba99d39eb7739ab5a3490735b378902ed79584",
+  "targets": {
+    "date": {
+      "start_utc": "2026-11-29T10:10:51.921733+00:00",
+      "binary_sha256": "8dca5eb658948f75396747593817f2727dfbbd892bd3e3aa9d857cc1f3eeda49",
+      "command": [
+        "abc.exe",
+        "-c",
+        "pexact -I 4 -M 2 0189"
+      ],
+      "timeout_s": 300.0,
+      "pid": 5964,
+      "returncode": 0,
+      "wall_s": 14.100579899999502,
+      "capped_wall_s": 14.100579899999502,
+      "witness": {
+        "truth": "0189",
+        "activity": 304,
+        "gates": 5
+      },
+      "status": "solver_completed_verified_witness"
+    },
+    "joint-off": {
+      "start_utc": "2026-11-29T10:11:06.990012+00:00",
+      "binary_sha256": "89d28991b59877074ac118dc23ba99d39eb7739ab5a3490735b378902ed79584",
+      "command": [
+        "abc.exe",
+        "-c",
+        "pexact -I 4 -M 2 0189"
+      ],
+      "timeout_s": 300.0,
+      "pid": 51372,
+      "returncode": 0,
+      "wall_s": 3.3472535999990214,
+      "capped_wall_s": 3.3472535999990214,
+      "witness": {
+        "truth": "0189",
+        "activity": 304,
+        "gates": 5
+      },
+      "status": "solver_completed_verified_witness"
+    },
+    "joint-both": {
+      "start_utc": "2026-11-29T10:11:11.686061+00:00",
+      "binary_sha256": "89d28991b59877074ac118dc23ba99d39eb7739ab5a3490735b378902ed79584",
+      "command": [
+        "abc.exe",
+        "-c",
+        "pexact -I 4 -M 2 0189"
+      ],
+      "timeout_s": 300.0,
+      "pid": 9400,
+      "returncode": 0,
+      "wall_s": 2.3779051000001346,
+      "capped_wall_s": 2.3779051000001346,
+      "witness": {
+        "truth": "0189",
+        "activity": 304,
+        "gates": 5
+      },
+      "status": "solver_completed_verified_witness"
+    }
+  },
+  "early": {
+    "target": "fe76",
+    "primary": "f0f0",
+    "rows": 16,
+    "operators": [
+      2,
+      4,
+      6,
+      8,
+      14
+    ],
+    "cases": [
+      {
+        "counts": [
+          4,
+          8
+        ],
+        "budget": 128,
+        "without_budget": [
+          0,
+          0
+        ],
+        "supported": [
+          0,
+          0
+        ],
+        "witnesses": []
+      },
+      {
+        "counts": [
+          4,
+          6,
+          8
+        ],
+        "budget": 128,
+        "without_budget": [
+          64,
+          256
+        ],
+        "supported": [
+          64,
+          256
+        ],
+        "witnesses": [
+          {
+            "op": 6,
+            "internal": "0e86",
+            "folded_count": 6
+          }
+        ]
+      },
+      {
+        "counts": [
+          4,
+          6,
+          8
+        ],
+        "budget": 120,
+        "without_budget": [
+          64,
+          256
+        ],
+        "supported": [
+          64,
+          256
+        ],
+        "witnesses": [
+          {
+            "op": 6,
+            "internal": "0e86",
+            "folded_count": 6
+          }
+        ]
+      },
+      {
+        "counts": [
+          4,
+          6,
+          8
+        ],
+        "budget": 119,
+        "without_budget": [
+          64,
+          256
+        ],
+        "supported": [
+          0,
+          0
+        ],
+        "witnesses": []
+      }
+    ],
+    "public_core_checks": {
+      "passed": true,
+      "valid_cases": 2738,
+      "invalid_cases": 2,
+      "reference": "Independent row-wise integer-pair DP; no closed-form helper reused.",
+      "source_sha256": "69384c16b93bb2de0293e82cbaf1f152aebca38a77539382fc82ee07d1d5e21c",
+      "scope": "Public local core correctness only; no complete SAT solver performance claim."
+    }
+  },
+  "application": {
+    "uniform_cuts": 384,
+    "pre": {
+      "source_sha256": "28a3d895fe2821d4dcd04230751a059cb31ff5e28285a61ff7778cf71fb61da3",
+      "cut_sha256": "e8fa210ee52a0a6a5f1bc7ce4a6c7033a26bb5204010e4d1062d3bfd4f94f9cc",
+      "cuts": 384,
+      "size_changes": 0,
+      "sharing_changes": 0,
+      "cpu": 24,
+      "areas": [
+        3336,
+        3336,
+        3336
+      ],
+      "depths": [
+        12,
+        12,
+        12
+      ],
+      "training_savings": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "training_counts": [
+        2195496,
+        2195496,
+        2195496
+      ],
+      "panels": [
+        [
+          1100842,
+          1100842,
+          1100842
+        ],
+        [
+          1102024,
+          1102024,
+          1102024
+        ],
+        [
+          1098164,
+          1098164,
+          1098164
+        ],
+        [
+          1094308,
+          1094308,
+          1094308
+        ],
+        [
+          1097922,
+          1097922,
+          1097922
+        ],
+        [
+          1100162,
+          1100162,
+          1100162
+        ],
+        [
+          1100272,
+          1100272,
+          1100272
+        ],
+        [
+          1103908,
+          1103908,
+          1103908
+        ]
+      ],
+      "pairs_per_panel": 1024,
+      "equivalence": [
+        {
+          "wall_s": 1.0093559000015375,
+          "output": "ABC command line: \"cec -n -T 60 \"bar.aig\" \"bar-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec",
+          "sha256": "ca91c06a0331dbebc944cdea02e7e0e6716fe9c46630f65593606016f21616cc"
+        },
+        {
+          "wall_s": 1.152353800000128,
+          "output": "ABC command line: \"cec -n -T 60 \"bar.aig\" \"bar-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec",
+          "sha256": "ca91c06a0331dbebc944cdea02e7e0e6716fe9c46630f65593606016f21616cc"
+        }
+      ],
+      "fit_s": 0.05727939999997034,
+      "total_s": 2.3699583999987226
+    },
+    "post": {
+      "arms": [
+        {
+          "label": "original",
+          "input_sha256": "28a3d895fe2821d4dcd04230751a059cb31ff5e28285a61ff7778cf71fb61da3",
+          "sha256": "81f4c705bb0693d6f58ef2011b95a0c25cc8e6c7853ba5c165a9591f5302db5e",
+          "gates": 3141,
+          "depth": 12,
+          "rewrite_s": 0.932493100001011,
+          "cec": {
+            "wall_s": 0.6740482000004704,
+            "output": "ABC command line: \"cec -n -T 60 \"bar.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.43 sec"
+          }
+        },
+        {
+          "label": "control",
+          "input_sha256": "ca91c06a0331dbebc944cdea02e7e0e6716fe9c46630f65593606016f21616cc",
+          "sha256": "bea2fb9f974a32f75497e19aaa244bb6f4cfcadf32408b402c43f16e7458f5db",
+          "gates": 3141,
+          "depth": 12,
+          "rewrite_s": 1.1373287999995227,
+          "cec": {
+            "wall_s": 1.1658200999991095,
+            "output": "ABC command line: \"cec -n -T 60 \"bar.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.31 sec"
+          }
+        },
+        {
+          "label": "sharing",
+          "input_sha256": "ca91c06a0331dbebc944cdea02e7e0e6716fe9c46630f65593606016f21616cc",
+          "sha256": "5df8e45029eb2708d0d3f18d02b0e479789e00cd6d565a7fd709ca86e705859b",
+          "gates": 3141,
+          "depth": 12,
+          "rewrite_s": 1.2857992999997805,
+          "cec": {
+            "wall_s": 0.5693948999996792,
+            "output": "ABC command line: \"cec -n -T 60 \"bar.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.31 sec"
+          }
+        }
+      ],
+      "panels": [
+        [
+          1077652,
+          1077652,
+          1077652
+        ],
+        [
+          1077680,
+          1077680,
+          1077680
+        ],
+        [
+          1075190,
+          1075190,
+          1075190
+        ],
+        [
+          1070601,
+          1070601,
+          1070601
+        ],
+        [
+          1074175,
+          1074175,
+          1074175
+        ],
+        [
+          1076280,
+          1076280,
+          1076280
+        ],
+        [
+          1076697,
+          1076697,
+          1076697
+        ],
+        [
+          1079500,
+          1079500,
+          1079500
+        ]
+      ]
+    }
+  }
+}

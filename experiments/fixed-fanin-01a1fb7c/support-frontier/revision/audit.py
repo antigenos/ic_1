@@ -1,8 +1,10 @@
 """Recompute design and cut comparisons from the released records."""
 import json
+import hashlib
 from pathlib import Path
 from statistics import median
 import sys
+from zipfile import ZipFile
 
 HERE=Path(__file__).resolve().parent
 # Existing scientific code imports an earlier module also named audit.
@@ -72,6 +74,50 @@ def main():
     data['timings']=[{k:r[k] for k in ('truth','mode','status','wall_s','peak_working_set_bytes','cpu')}|{'rep':p.name.split('-')[1]}
                      for p in sorted((evidence/'timings').glob('*.json')) for r in [read(p)]]
     assert len(data['timings'])==8
+    from balance import verify
+    assert verify()==read(evidence/'balance.json')
+    from run import ROOT
+    sys.path.insert(0,str(HERE.parents[1]))
+    from library import check
+    from audit_cost_order import validate
+    from witness import simulate
+    native=read(evidence/'second-build.json')
+    assert {k:v['archive_sha256'] for k,v in read(ROOT/'sources.json').items()}=={
+        name.split('.')[0]:sha for name,sha in native['archive_sha256'].items()}
+    with ZipFile(evidence/'second-native.zip') as archive:
+        gen=read(evidence/'library-generate.json')
+        proof=read(evidence/'library-prove.json')
+        for r in (gen,proof):
+            assert r['raw_sha256']==hashlib.sha256(archive.read(r['mode']+'.txt')).hexdigest()
+            assert r['peak_working_set_bytes']>0
+        head,*records=archive.read('generate.txt').decode().splitlines()
+        assert list(map(int,head.split()[1:]))==gen['states_by_depth']
+        assert check(dict(cap=690,circuits=list(map(json.loads,records))))==gen['verified']==208
+        states=[]
+        optima={}
+        for line in archive.read('prove.txt').decode().splitlines():
+            kind,*args=line.split()
+            if kind=='states': states.append(list(map(int,args)))
+            else:
+                assert kind=='opt'
+                optima[f'{int(args[0],16):04x}']=int(args[1])
+        assert optima==proof['optima']
+        assert validate(dict(cap=662,optima=optima,state_counts=states))==proof['audit']
+        for arm,r in native['targets'].items():
+            assert simulate(archive.read(arm+'.txt').decode(),4,0x0189)==r['witness']
+    assert native['early']['public_core_checks']['passed'] and [bool(r['witnesses']) for r in native['early']['cases']]==[False,True,True,False]
+    second=read(evidence/'second-designs.json')
+    assert set(second)=={'bar','mem_ctrl'}
+    for name,r in second.items():
+        first=read(evidence/'epfl'/f'{name}.json')
+        assert first['pre']['panels']==r['pre'] and first['post']['panels']==r['post']['panels']
+        assert first['source_sha256']==r['source_sha256'] and first['pre']['cut_sha256']==r['cut_sha256']
+        assert r['binary_sha256']==native['joint_sha256']
+        for i,arm in enumerate(('original','control','sharing')):
+            assert r['structural_sha256'][arm]['first']==first['post']['arms'][i]['sha256']
+            assert r['structural_sha256'][arm]['second']==r['post']['arms'][i]['sha256']
+    data['second_environment']=dict(library_classes=gen['verified'],proof_classes=proof['audit']['exact_within_cap'],
+                                    native_activity=native['targets']['date']['witness']['activity'],designs=list(second))
     print(json.dumps(data,indent=2))
 
 if __name__=='__main__':

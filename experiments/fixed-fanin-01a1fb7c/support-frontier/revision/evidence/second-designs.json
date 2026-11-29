@@ -1,0 +1,296 @@
+{
+  "bar": {
+    "binary_sha256": "89d28991b59877074ac118dc23ba99d39eb7739ab5a3490735b378902ed79584",
+    "source_sha256": "28a3d895fe2821d4dcd04230751a059cb31ff5e28285a61ff7778cf71fb61da3",
+    "cut_sha256": "e8fa210ee52a0a6a5f1bc7ce4a6c7033a26bb5204010e4d1062d3bfd4f94f9cc",
+    "cuts": 384,
+    "pre": [
+      [
+        1100842,
+        1100842,
+        1100842
+      ],
+      [
+        1102024,
+        1102024,
+        1102024
+      ],
+      [
+        1098164,
+        1098164,
+        1098164
+      ],
+      [
+        1094308,
+        1094308,
+        1094308
+      ],
+      [
+        1097922,
+        1097922,
+        1097922
+      ],
+      [
+        1100162,
+        1100162,
+        1100162
+      ],
+      [
+        1100272,
+        1100272,
+        1100272
+      ],
+      [
+        1103908,
+        1103908,
+        1103908
+      ]
+    ],
+    "post": {
+      "arms": [
+        {
+          "label": "original",
+          "input_sha256": "28a3d895fe2821d4dcd04230751a059cb31ff5e28285a61ff7778cf71fb61da3",
+          "sha256": "81f4c705bb0693d6f58ef2011b95a0c25cc8e6c7853ba5c165a9591f5302db5e",
+          "gates": 3141,
+          "depth": 12,
+          "rewrite_s": 0.932493100001011,
+          "cec": {
+            "wall_s": 0.6740482000004704,
+            "output": "ABC command line: \"cec -n -T 60 \"bar.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.43 sec"
+          }
+        },
+        {
+          "label": "control",
+          "input_sha256": "ca91c06a0331dbebc944cdea02e7e0e6716fe9c46630f65593606016f21616cc",
+          "sha256": "bea2fb9f974a32f75497e19aaa244bb6f4cfcadf32408b402c43f16e7458f5db",
+          "gates": 3141,
+          "depth": 12,
+          "rewrite_s": 1.1373287999995227,
+          "cec": {
+            "wall_s": 1.1658200999991095,
+            "output": "ABC command line: \"cec -n -T 60 \"bar.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.31 sec"
+          }
+        },
+        {
+          "label": "sharing",
+          "input_sha256": "ca91c06a0331dbebc944cdea02e7e0e6716fe9c46630f65593606016f21616cc",
+          "sha256": "5df8e45029eb2708d0d3f18d02b0e479789e00cd6d565a7fd709ca86e705859b",
+          "gates": 3141,
+          "depth": 12,
+          "rewrite_s": 1.2857992999997805,
+          "cec": {
+            "wall_s": 0.5693948999996792,
+            "output": "ABC command line: \"cec -n -T 60 \"bar.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.31 sec"
+          }
+        }
+      ],
+      "panels": [
+        [
+          1077652,
+          1077652,
+          1077652
+        ],
+        [
+          1077680,
+          1077680,
+          1077680
+        ],
+        [
+          1075190,
+          1075190,
+          1075190
+        ],
+        [
+          1070601,
+          1070601,
+          1070601
+        ],
+        [
+          1074175,
+          1074175,
+          1074175
+        ],
+        [
+          1076280,
+          1076280,
+          1076280
+        ],
+        [
+          1076697,
+          1076697,
+          1076697
+        ],
+        [
+          1079500,
+          1079500,
+          1079500
+        ]
+      ]
+    },
+    "structural_sha256": {
+      "original": {
+        "canonical": "b18c55dd40513b3043c63a5684e87f3f9c2cbd018fff6832cd63193fd406ce1a",
+        "first": "d7fe53e9e67b1e8845f01e4186f43af78cc21c3e51b713c8135fdb1d0de0da8a",
+        "second": "81f4c705bb0693d6f58ef2011b95a0c25cc8e6c7853ba5c165a9591f5302db5e"
+      },
+      "control": {
+        "canonical": "b18c55dd40513b3043c63a5684e87f3f9c2cbd018fff6832cd63193fd406ce1a",
+        "first": "78d9e10e5dbdfe4a2830d2be3902843d2d63a16779aa1dedd1396518ed6ed70c",
+        "second": "bea2fb9f974a32f75497e19aaa244bb6f4cfcadf32408b402c43f16e7458f5db"
+      },
+      "sharing": {
+        "canonical": "b18c55dd40513b3043c63a5684e87f3f9c2cbd018fff6832cd63193fd406ce1a",
+        "first": "82f6e75ed2c1ffc174ed1bdd51f40c6fe95ce78ce2153f2a6639dc7b857638e5",
+        "second": "5df8e45029eb2708d0d3f18d02b0e479789e00cd6d565a7fd709ca86e705859b"
+      }
+    }
+  },
+  "mem_ctrl": {
+    "binary_sha256": "89d28991b59877074ac118dc23ba99d39eb7739ab5a3490735b378902ed79584",
+    "source_sha256": "390d601836717129b903a5ecc8fd96b41d322d26895d666b303c64b796bd0d1d",
+    "cut_sha256": "3e8bdc047cdf75c1ec4fedf37a85f1e687dd215a2161baf44491043b5cb683f0",
+    "cuts": 5291,
+    "pre": [
+      [
+        15894548,
+        15207377,
+        14990980
+      ],
+      [
+        15959393,
+        15274555,
+        15061164
+      ],
+      [
+        15946476,
+        15259174,
+        15041028
+      ],
+      [
+        15931245,
+        15248799,
+        15034891
+      ],
+      [
+        15870644,
+        15191916,
+        14978206
+      ],
+      [
+        15912535,
+        15237169,
+        15024853
+      ],
+      [
+        15915119,
+        15235182,
+        15020430
+      ],
+      [
+        15978146,
+        15287832,
+        15067904
+      ]
+    ],
+    "post": {
+      "arms": [
+        {
+          "label": "original",
+          "input_sha256": "390d601836717129b903a5ecc8fd96b41d322d26895d666b303c64b796bd0d1d",
+          "sha256": "efecc4566408625715760d3ba17f5c64472b246e5a60fca4b5a8b15c8087c814",
+          "gates": 46769,
+          "depth": 114,
+          "rewrite_s": 0.5936403000014252,
+          "cec": {
+            "wall_s": 2.9547547999991366,
+            "output": "ABC command line: \"cec -n -T 60 \"mem_ctrl.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     2.03 sec"
+          }
+        },
+        {
+          "label": "control",
+          "input_sha256": "39b55b602dde82949c751455ee7dcb979b17f3604140ea9c20cbc5fbdf448546",
+          "sha256": "e81205e5639ae3b70d03c59e8746fa2ecac1595a28bd839331acfe7799d8f1d1",
+          "gates": 46726,
+          "depth": 114,
+          "rewrite_s": 1.1979666000006546,
+          "cec": {
+            "wall_s": 2.528540299997985,
+            "output": "ABC command line: \"cec -n -T 60 \"mem_ctrl.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     2.20 sec"
+          }
+        },
+        {
+          "label": "sharing",
+          "input_sha256": "5af3b3475b57977e6c28a7eff42dc3f36ed494f21724d868f1bdc5977c42e492",
+          "sha256": "53adda402ef3088a7d4fc5ceda35aa5d3333e22d78d23e6234f386430965e37c",
+          "gates": 46727,
+          "depth": 114,
+          "rewrite_s": 1.182421900000918,
+          "cec": {
+            "wall_s": 2.594245199998113,
+            "output": "ABC command line: \"cec -n -T 60 \"mem_ctrl.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     2.26 sec"
+          }
+        }
+      ],
+      "panels": [
+        [
+          15881208,
+          15875950,
+          15802383
+        ],
+        [
+          15945855,
+          15941616,
+          15868051
+        ],
+        [
+          15933040,
+          15928340,
+          15854761
+        ],
+        [
+          15918698,
+          15915861,
+          15842871
+        ],
+        [
+          15856046,
+          15852090,
+          15778335
+        ],
+        [
+          15897641,
+          15893938,
+          15821098
+        ],
+        [
+          15899644,
+          15894567,
+          15820489
+        ],
+        [
+          15966560,
+          15961619,
+          15886106
+        ]
+      ]
+    },
+    "structural_sha256": {
+      "original": {
+        "canonical": "4491d9970da52ba7ca55965e1723fa8979f16c8ac98d937ec385a869a078a909",
+        "first": "ad632ed7277812f487308d73f2d84c792ace9506efe1884df5f8b98b80827755",
+        "second": "efecc4566408625715760d3ba17f5c64472b246e5a60fca4b5a8b15c8087c814"
+      },
+      "control": {
+        "canonical": "8c6ef509bbf68735ff903f4a6cf482701c281de2d18b2757b4f5df2f58839ea8",
+        "first": "8adbf543d1edb0190067d5d81446bbee2e48ba1e3059ea65fa1e474acbbcf253",
+        "second": "e81205e5639ae3b70d03c59e8746fa2ecac1595a28bd839331acfe7799d8f1d1"
+      },
+      "sharing": {
+        "canonical": "eb2d595fd33a88ef4281e1c4a593cf4b683a6d610b2ca6f0791f0b74ae7bebb6",
+        "first": "6e4e414b5d8e4d3446c9c03ad816bc3c3eb6c09a16c711eb386671a9483f205f",
+        "second": "53adda402ef3088a7d4fc5ceda35aa5d3333e22d78d23e6234f386430965e37c"
+      }
+    }
+  }
+}
