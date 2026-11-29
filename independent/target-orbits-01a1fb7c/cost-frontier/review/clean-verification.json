@@ -1,0 +1,11 @@
+{
+  "lower_bounds": {
+    "classes": 208,
+    "states": 9829222,
+    "max_cost": 662
+  },
+  "archived_builds": 10,
+  "cuts": 128,
+  "paired_and_sensitivity_witness_checks": 2080,
+  "source_recomputed": true
+}
