@@ -1,0 +1,5 @@
+# Minimum-objective implementation ties in the adder
+
+For the six actual LUT orientations, enumerate all labeled paid-signal sets using up to four paid gates for minimum area, or uniform activity up to 400 for minimum activity. The free output is common to both. Each cut's external truth and shared boundary remain fixed. Vary one tied implementation per raw truth, reused at every occurrence, as in circuits.py. Compare the full achievable extrema on the frozen trace to the selected pair. These in-sample bounds quantify implementation-choice sensitivity; no learned policy or generalization claim follows.
+
+The initial enumeration stopped in both modes with "target absent", exit -1073740791, before any data were accepted. The label index retained only the last spelling of complement-equivalent outputs 1117 and eee8. Partial streams are retained here. Both spellings must receive the same paid-signal alternatives and be scored against their own physical cut-input histograms. The original independent minimum-value checker already indexes its results by the shared orbit and looks up each requested spelling at output.

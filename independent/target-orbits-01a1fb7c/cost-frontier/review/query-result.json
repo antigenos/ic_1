@@ -1,0 +1,32 @@
+[
+  {
+    "queries": 1,
+    "selected": [
+      "0189"
+    ],
+    "load_s": 0.017520100000183447,
+    "reconstruct_and_check_s": 0.0011020999991160352,
+    "old_individual_capped_s": 1.437432099999569,
+    "old_finished": 1
+  },
+  {
+    "queries": 3,
+    "selected": [
+      "0001",
+      "0189",
+      "0017"
+    ],
+    "load_s": 0.0014145999994070735,
+    "reconstruct_and_check_s": 0.0025739000011526514,
+    "old_individual_capped_s": 152.56136570000672,
+    "old_finished": 3
+  },
+  {
+    "queries": 208,
+    "selected": "all",
+    "load_s": 0.0014274000004661502,
+    "reconstruct_and_check_s": 0.36596970000027795,
+    "old_individual_capped_s": 39911.32985340002,
+    "old_finished": 91
+  }
+]

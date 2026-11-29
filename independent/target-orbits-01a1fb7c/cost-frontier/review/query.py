@@ -32,4 +32,4 @@ if __name__=='__main__':
     print(json.dumps(dict(queries=len(selected), selected=selected if len(selected)<208 else 'all',
                           load_s=loaded-start, reconstruct_and_check_s=done-loaded,
                           old_individual_capped_s=sum(r['capped_wall_s'] for r in old),
-                          old_finished=sum(r['witness'] is not None for r in old))))
+                          old_finished=sum(r.get('witness') is not None for r in old))))
