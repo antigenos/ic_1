@@ -29,10 +29,13 @@ int main(int argc,char**argv) {
     int smallest=mode=="area"?1:30;
     std::array<int,32768> goal,weight,seen{};
     goal.fill(-1);
+    std::vector<int> alias(argc-3);
     for(int i=3;i<argc;++i) {
         int raw=std::stoi(argv[i],nullptr,16);
         if(raw<0 || raw>65535) return 2;
-        goal[std::min(raw,raw^65535)]=i-3;
+        int& index=goal[std::min(raw,raw^65535)];
+        if(index<0) index=i-3;
+        alias[i-3]=index;
     }
     for(unsigned v=0;v<32768;++v) {
         int k=std::popcount(v);
@@ -80,9 +83,10 @@ int main(int argc,char**argv) {
         layer.swap(next);
     }
     for(int i=0;i<argc-3;++i) {
-        if(ties[i].empty()) throw std::runtime_error("target absent");
-        for(const State& s:ties[i]) {
-            std::cout<<mode<<" "<<argv[i+3]<<" "<<best[i];
+        int index=alias[i];
+        if(ties[index].empty()) throw std::runtime_error("target absent");
+        for(const State& s:ties[index]) {
+            std::cout<<mode<<" "<<argv[i+3]<<" "<<best[index];
             for(Wire v:s) std::cout<<" "<<v;
             std::cout<<"\n";
         }

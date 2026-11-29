@@ -1,0 +1,116 @@
+{
+  "by_truth": {
+    "area": {
+      "8778": {
+        "signal_sets": 3,
+        "cuts": 1,
+        "min": 57103,
+        "max": 57338,
+        "frozen": 57103
+      },
+      "1777": {
+        "signal_sets": 25,
+        "cuts": 1,
+        "min": 93275,
+        "max": 114837,
+        "frozen": 101427
+      },
+      "e11e": {
+        "signal_sets": 3,
+        "cuts": 42,
+        "min": 2751656,
+        "max": 2752829,
+        "frozen": 2752829
+      },
+      "00d4": {
+        "signal_sets": 33,
+        "cuts": 42,
+        "min": 4706600,
+        "max": 5161655,
+        "frozen": 4799855
+      },
+      "1117": {
+        "signal_sets": 25,
+        "cuts": 41,
+        "min": 4512834,
+        "max": 5037857,
+        "frozen": 4702986
+      },
+      "eee8": {
+        "signal_sets": 25,
+        "cuts": 1,
+        "min": 110122,
+        "max": 123091,
+        "frozen": 114512
+      }
+    },
+    "activity": {
+      "8778": {
+        "signal_sets": 3,
+        "cuts": 1,
+        "min": 57103,
+        "max": 57338,
+        "frozen": 57143
+      },
+      "1777": {
+        "signal_sets": 2,
+        "cuts": 1,
+        "min": 90410,
+        "max": 90636,
+        "frozen": 90410
+      },
+      "e11e": {
+        "signal_sets": 3,
+        "cuts": 42,
+        "min": 2751656,
+        "max": 2752829,
+        "frozen": 2752829
+      },
+      "00d4": {
+        "signal_sets": 3,
+        "cuts": 42,
+        "min": 5539103,
+        "max": 5548373,
+        "frozen": 5539103
+      },
+      "1117": {
+        "signal_sets": 2,
+        "cuts": 41,
+        "min": 5207829,
+        "max": 5208344,
+        "frozen": 5208344
+      },
+      "eee8": {
+        "signal_sets": 2,
+        "cuts": 1,
+        "min": 127428,
+        "max": 127703,
+        "frozen": 127428
+      }
+    }
+  },
+  "overall_paid": {
+    "area": {
+      "min": 12231590,
+      "max": 13247607,
+      "frozen": 12528712
+    },
+    "activity": {
+      "min": 13773529,
+      "max": 13785223,
+      "frozen": 13775257
+    }
+  },
+  "delta_all_ties": [
+    525922,
+    1553633
+  ],
+  "delta_vary_area": [
+    527650,
+    1543667
+  ],
+  "delta_vary_activity": [
+    1244817,
+    1256511
+  ]
+}
