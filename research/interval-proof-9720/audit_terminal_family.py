@@ -1,5 +1,6 @@
 """Audit cold per-target bounded proofs and compare exact coverage to the frozen cohorts."""
 import argparse
+from bisect import bisect_right
 from collections import Counter
 import csv
 from hashlib import sha256
@@ -10,6 +11,7 @@ from statistics import median
 import subprocess
 from zipfile import ZipFile
 
+from audit_host import exposure, timestamp
 from public_family import read_native_csv
 from terminal_compare import HERE, MODULES, PLAN, TERMINAL_REVISION, checked_answer, holdout_plan, terminal_family_plan
 
@@ -23,7 +25,7 @@ def read_panel(path, plan):
     return rows
 
 
-def audit(pilot=None, holdout=None, remaining=None, *, full=None):
+def audit(pilot=None, holdout=None, remaining=None, *, full=None, sample_paths=None):
     bounds = json.loads((HERE/"evidence/constructed-through-432.json").read_bytes())["bounds"]
     hashes = {}
     for name in MODULES:
@@ -64,7 +66,57 @@ def audit(pilot=None, holdout=None, remaining=None, *, full=None):
         results.append(dict(truth=r["truth"],origin=origin,outcome=outcome,capped_elapsed_s=seconds,
                             budget_cost_s=seconds if witness else 300.,optimum=witness.get("activity",""),
                             gates=witness.get("gates","")))
-    return results, summarize_results(results, complete)
+    summary = summarize_results(results, complete)
+    if sample_paths:
+        summary["host_sample_sensitivity"] = load_sensitivity(results, inputs, sample_paths)
+    return results, summary
+
+
+def load_sensitivity(results, inputs, paths):
+    sessions = []
+    last = float("-inf")
+    for path in paths:
+        samples = [json.loads(line) for line in path.read_bytes().splitlines()]
+        post = path.with_name("post-sample.json")
+        if post.is_file():
+            samples.append(json.loads(post.read_bytes()))
+        epochs = [s["epoch"] for s in samples]
+        if not epochs or epochs[0] <= last or any(b <= a for a, b in zip(epochs, epochs[1:])):
+            raise ValueError("Provide nonoverlapping sampling sessions in chronological order")
+        sessions.append((samples, epochs))
+        last = epochs[-1]
+    starts = [epochs[0] for _, epochs in sessions]
+    flagged = {}
+    for record, _ in inputs:
+        i = bisect_right(starts, timestamp(record)) - 1
+        cpu, = record["child_affinity"]
+        flags = {"missing_boundary"} if i < 0 else exposure(dict(record, experiment={"cpu":cpu}), *sessions[i])
+        if flags:
+            flagged[record["truth"]] = sorted(flags)
+    clear = [row for row in results if row["truth"] not in flagged]
+    summary = summarize_results(clear, complete=False)
+    summary["flagged"] = flagged
+    summary["frozen_comparisons"] = compare_frozen(clear, full_family=False)
+    return summary
+
+
+def compare_frozen(results, *, full_family):
+    truths = {r["truth"] for r in results}
+    exact = {r["truth"]:r["optimum"] for r in results if r["outcome"] == "independently_optimal"}
+    comparisons = {}
+    with ZipFile(HERE/"final-reproduction.zip") as archive:
+        for arm in ("author", "support", "both"):
+            data = archive.read(f"evidence/e14-main/{arm}.jsonl")
+            old = [json.loads(line) for line in data.splitlines()]
+            old_truths = {r["experiment"]["truth"] for r in old}
+            assert truths <= old_truths and (not full_family or truths == old_truths)
+            previously = {r["experiment"]["truth"]:r["witness"]["activity"] for r in old
+                          if "witness" in r and r["experiment"]["truth"] in truths}
+            common = exact.keys() & previously.keys()
+            assert all(exact[t] == previously[t] for t in common)
+            comparisons[arm] = dict(completed=len(previously), common=len(common),
+                                    gained=sorted(exact.keys()-previously.keys()), lost=sorted(previously.keys()-exact.keys()))
+    return comparisons
 
 
 def summarize_results(results, complete):
@@ -73,16 +125,7 @@ def summarize_results(results, complete):
                  origins=Counter(r["origin"] for r in results),actual_capped_s=fsum(r["capped_elapsed_s"] for r in results),
                  charging_unresolved_300_s=fsum(r["budget_cost_s"] for r in results))
     if complete:
-        summary["frozen_comparisons"]={}
-        with ZipFile(HERE/"final-reproduction.zip") as z:
-            for arm in ("author","support","both"):
-                old=[json.loads(line) for line in z.read("evidence/e14-main/"+arm+".jsonl").splitlines()]
-                assert {r["experiment"]["truth"] for r in old}=={r["truth"] for r in results}
-                previously={r["experiment"]["truth"]:r["witness"]["activity"] for r in old if "witness" in r}
-                common=exact.keys() & previously.keys()
-                assert all(exact[t]==previously[t] for t in common)
-                summary["frozen_comparisons"][arm]=dict(completed=len(previously),common=len(common),
-                    gained=sorted(exact.keys()-previously.keys()),lost=sorted(previously.keys()-exact.keys()))
+        summary["frozen_comparisons"] = compare_frozen(results, full_family=True)
         times = sorted(r["capped_elapsed_s"] for r in results if r["truth"] in exact)
         threshold = summary["frozen_comparisons"]["both"]["completed"] + 1
         summary["uniform_time_stretch"] = dict(
@@ -183,6 +226,8 @@ if __name__=="__main__":
     mode.add_argument("--full",type=Path,help="Audit one fresh 208-function raw run")
     mode.add_argument("--summary-csv",type=Path,help="Recompute statistics from a complete public CSV")
     cli.add_argument("--remaining",type=Path)
+    cli.add_argument("--host-samples", type=Path, nargs="+",
+                     help="Audit raw trials against chronological host sample files and recompute coverage on clear trials")
     cli.add_argument("--native-csv", type=Path, help="Compare two complete public native arms with --summary-csv")
     cli.add_argument("--session-starts", type=int, nargs="+",
                      help="With --summary-csv, give the first trial number after each restart in the new-run sequence")
@@ -193,6 +238,8 @@ if __name__=="__main__":
     if (args.full or args.summary_csv) and (args.pilot or args.holdout or args.remaining):
         cli.error("Choose a fresh run, a public CSV, or the original paired panels")
     if args.summary_csv:
+        if args.host_samples:
+            cli.error("--host-samples needs original trials with start times and CPU affinity")
         if args.output:
             cli.error("--summary-csv prints the statistics and takes no output CSV")
         print(json.dumps(summarize_csv(args.summary_csv, args.session_starts, args.native_csv),indent=2))
@@ -201,12 +248,12 @@ if __name__=="__main__":
         cli.error("The combined audit requires both prior panel files")
     if args.output and not (args.remaining or args.full):
         cli.error("A final export requires all 208 trials")
-    results,summary=audit(args.pilot,args.holdout,args.remaining,full=args.full)
+    results,summary=audit(args.pilot,args.holdout,args.remaining,full=args.full,sample_paths=args.host_samples)
     if args.output:
         with args.output.open("x",encoding="utf8",newline="") as f:
             writer=csv.DictWriter(f,fieldnames=FIELDS,lineterminator="\n")
             writer.writeheader()
             writer.writerows(results)
-        if summarize_csv(args.output) != summary:
+        if summarize_csv(args.output) != {k:v for k,v in summary.items() if k != "host_sample_sensitivity"}:
             raise ValueError("Exported measurements disagree with the raw-record audit")
     print(json.dumps(summary,indent=2))
