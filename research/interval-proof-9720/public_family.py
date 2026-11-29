@@ -14,6 +14,30 @@ FIELDS = ("truth", "method", "outcome", "time_limit_s", "capped_elapsed_s", "act
           "gate_count", "independently_proved_optimum", "reused_trial")
 
 
+def load_proofs(path):
+    reference_path = HERE / "evidence/constructed-through-432.json"
+    reference = json.loads(reference_path.read_bytes())
+    audit_constructed(reference)
+    if path is None or path.resolve() == reference_path.resolve():
+        return reference
+    data = json.loads(path.read_bytes())
+    if data["bounds"]["strict_cap"] < reference["bounds"]["strict_cap"]:
+        raise ValueError("A supplementary artifact must cover the original strict bound")
+    audit_constructed(data, reference["bounds"])
+    return data
+
+
+def check_activity(data, truth, activity):
+    lower = data["bounds"]["lower_bounds"][truth]
+    if activity < lower:
+        raise ValueError(f"Activity {activity} below independent lower bound {lower} for {truth}")
+    if truth not in data["circuits"]:
+        return False
+    if activity != lower:
+        raise ValueError(f"Reported optimum {activity} differs from independent optimum {lower} for {truth}")
+    return True
+
+
 def measurements(source, proof_path=None):
     with ZipFile(source) as z:
         manifest = json.loads(z.read("manifest.json"))
@@ -28,21 +52,11 @@ def measurements(source, proof_path=None):
             assert summarize(grouped, manifest) == json.loads(z.read("summary.json"))
             rows = grouped["A"] + grouped["C"]
     reused_cases = {c["truth"] for c in manifest["cases"] if c["source"] != "new"}
-    reference = json.loads((HERE / "evidence/constructed-through-432.json").read_bytes())
-    if proof_path is not None:
-        additional = json.loads(proof_path.read_bytes())
-        if additional["bounds"]["strict_cap"] < reference["bounds"]["strict_cap"]:
-            raise ValueError("A supplementary artifact must cover the original strict bound")
-        audit_constructed(additional, reference["bounds"])
-        proofs = additional["circuits"]
-    else:
-        proofs = reference["circuits"]
+    proofs = load_proofs(proof_path)
     for row in sorted(rows, key=lambda r: (r["experiment"]["truth"], r["experiment"]["arm"])):
         truth = row["experiment"]["truth"]
         witness = row.get("witness", {})
-        proved = int(bool(witness) and truth in proofs)
-        if proved:
-            assert witness["activity"] == proofs[truth]["witness"]["activity"]
+        proved = int(bool(witness) and check_activity(proofs, truth, witness["activity"]))
         yield dict(truth=truth, method=row["experiment"]["arm"],
                    outcome="returned_verified_witness" if row["status"] == VERIFIED else "timeout",
                    time_limit_s=row["timeout_s"], capped_elapsed_s=row["capped_wall_s"],
@@ -50,7 +64,7 @@ def measurements(source, proof_path=None):
                    independently_proved_optimum=proved, reused_trial=int(truth in reused_cases))
 
 
-def read_native_csv(source):
+def read_native_csv(source, proofs=None):
     plan = json.loads((HERE / "evidence/family-plan.json").read_bytes())
     expected = {c["truth"] for c in plan["cases"]}
     solved = "returned_verified_witness"
@@ -71,6 +85,10 @@ def read_native_csv(source):
             if outcome == solved:
                 if not row["activity"].isdigit() or not row["gate_count"].isdigit() or int(row["gate_count"]) == 0:
                     raise ValueError(f"Missing circuit results for {truth} {method}")
+                if proofs is not None:
+                    proved = check_activity(proofs, truth, int(row["activity"]))
+                    if int(row["independently_proved_optimum"]) != proved:
+                        raise ValueError(f"Proof flag differs from the specified proof artifact for {truth} {method}")
             elif elapsed < cap - 0.05:
                 raise ValueError(f"Timeout recorded before the time limit for {truth} {method}")
             elif row["activity"] or row["gate_count"] or row["independently_proved_optimum"] != "0":
@@ -79,13 +97,17 @@ def read_native_csv(source):
     return arms, expected
 
 
-def summarize_csv(source):
-    arms, expected = read_native_csv(source)
+def summarize_csv(source, proof_path=None):
+    proofs = load_proofs(proof_path) if proof_path is not None else None
+    arms, expected = read_native_csv(source, proofs)
     solved = "returned_verified_witness"
     per_arm = {}
     for method, group in arms.items():
         per_arm[method] = dict(trials=len(group), completed=sum(r[0] == solved for r in group.values()),
                                capped_s=math.fsum(r[1] for r in group.values()))
+        if proofs is not None:
+            per_arm[method]["independently_proved_optima"] = sum(
+                row[0] == solved and truth in proofs["circuits"] for truth, row in group.items())
     paired = sorted(arms["A"].keys() & arms["C"].keys())
     ratios, gained, lost = {}, [], []
     for truth in paired:
@@ -107,12 +129,12 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path, nargs="?")
     parser.add_argument("--summary", action="store_true", help="Recompute the comparison directly from a public CSV")
-    parser.add_argument("--proofs", type=Path, help="Audit an extended independent proof before flagging exact returned activities")
+    parser.add_argument("--proofs", type=Path, help="Verify activity values and proof flags with the proof artifact used for this export")
     args = parser.parse_args()
     if args.summary:
-        if args.output is not None or args.proofs is not None:
-            parser.error("--summary reads only the source CSV and prints JSON")
-        print(json.dumps(summarize_csv(args.source), indent=2))
+        if args.output is not None:
+            parser.error("--summary prints JSON and takes no output path")
+        print(json.dumps(summarize_csv(args.source, args.proofs), indent=2))
         raise SystemExit(0)
     if args.output is None:
         parser.error("Export requires an output CSV path")

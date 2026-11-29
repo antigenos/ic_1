@@ -81,6 +81,10 @@ python audit_terminal_family.py --summary-csv .local/family-fresh.csv
 
 可用 `python construct_bounds.py audit evidence/constructed-through-448.json --reference evidence/constructed-through-432.json` 复核重合区间和全部见证。从头生成同一证明可用 `python construct_bounds.py build .local/check-449.json --cap 449 --cpu 0`。SAT 逐函数结果导出时，`public_family.py` 可用 `--proofs evidence/constructed-through-448.json` 明确指定独立核验范围。
 
+DATE 原文脚注 3 列出了在作者三天限时内未完成的 11 个类。把这 11 个编号逐一对应到严格界 449 的独立枚举，所得活动度下界均为 449，最优值均待确定。上述 120 个已知最优值与这 11 类没有交集。[DATE 原文第 IV 节与脚注 3](https://www.cda.cit.tum.de/files/eda/2026_date_exact_synthesis_with_optimal_switching_activity.pdf) · [逐函数下界](evidence/constructed-through-448.json)
+
+读者可以只用公开文件核对 SAT 表中的活动度和证明标记。例如运行 `python public_family.py evidence/family-checkpoint-024.csv --summary --proofs evidence/constructed-through-432.json`，两种方法各有 5 次返回的活动度与独立最优值相符。程序重新仿真证明文件中的电路，核对其活动度与枚举下界，再逐行核对 SAT 报告的分值和标记。对仅有下界的目标，返回值若低于该界也会报错。需要核对原求解器实际输出的门连接时，可在本地运行 `family.py audit` 读取完整实验归档。汇总其他批次时，应指定该批次导出时使用的证明文件。
+
 ## SAT 主对照的两次核心分配调整
 
 先前的调度调整把 31 个尚未启动的函数转移到同一个备用核心。第二次调整前，已逐条复核 109 次有效调用。原五个核心持续被其他求解器占用，另两个物理核心在连续 16 次采样中均未被 ABC 占用。旧队列停止派发后，最后一次求解自然结束，全部已启动调用均有结果或先前保留的中断记录。
