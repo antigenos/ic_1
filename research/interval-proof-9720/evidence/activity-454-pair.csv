@@ -1,0 +1,3 @@
+truth,method,outcome,time_limit_s,capped_elapsed_s,activity,gate_count,independently_proved_optimum,reused_trial
+06b9,A,timeout,300,300,,,0,0
+06b9,C,returned_verified_witness,300,248.8601596999997,454,5,1,0

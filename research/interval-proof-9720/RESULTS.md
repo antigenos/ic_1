@@ -85,6 +85,20 @@ DATE 原文脚注 3 列出了在作者三天限时内未完成的 11 个类。�
 
 读者可以只用公开文件核对 SAT 表中的活动度和证明标记。例如运行 `python public_family.py evidence/family-checkpoint-024.csv --summary --proofs evidence/constructed-through-432.json`，两种方法各有 5 次返回的活动度与独立最优值相符。程序重新仿真证明文件中的电路，核对其活动度与枚举下界，再逐行核对 SAT 报告的分值和标记。对仅有下界的目标，返回值若低于该界也会报错。需要核对原求解器实际输出的门连接时，可在本地运行 `family.py audit` 读取完整实验归档。汇总其他批次时，应指定该批次导出时使用的证明文件。
 
+## 06b9 的最优活动度为 454
+
+同一物理核上，TCJAP 重建版先运行 300 秒并超时，保留见证的 SAT 版随后用 248.860 秒返回五门电路。独立仿真覆盖 16 行输入，重算活动度为 454。两次调用的负载采样均覆盖首尾并通过既定检查。此前冻结的三组基线在这个函数上也都超时。[06b9 的两次测量](evidence/activity-454-pair.csv)
+
+返回电路给出上界 454，此前的独立枚举只将下界推至 449。随后在另一核心从头枚举活动度严格小于 455 的 4,771,651 个状态，检查沿每个状态接一个免费输出门的所有可能。所得 06b9 下界为 454，枚举同时构造了一个五门、同值的合法电路。与前次重合的全部状态计数和 208 个截断下界均通过核对。此次还确定了 0662 和 1699 的最优活动度分别为 454 和 452，离线已知最优值从 120 个增至 123 个。其余 85 个函数均有至少 455 的下界，包括 DATE 原文脚注 3 的全部 11 个历史超时类。双版本计时仍按每次真实运行结算。[独立下界与 123 份电路](evidence/constructed-through-454.json)
+
+可用下列命令分别核对两轮枚举的重合部分、两次 SAT 调用的公开分值与证明标记。重新枚举时，把最后一行的核心编号改为本机可用编号，输出指向新的文件。
+
+```text
+python construct_bounds.py audit evidence/constructed-through-454.json --reference evidence/constructed-through-448.json
+python public_family.py evidence/activity-454-pair.csv --summary --proofs evidence/constructed-through-454.json
+python construct_bounds.py build .local/repeat-455.json --cap 455 --cpu 0 --reference evidence/constructed-through-448.json
+```
+
 ## SAT 主对照的两次核心分配调整
 
 先前的调度调整把 31 个尚未启动的函数转移到同一个备用核心。第二次调整前，已逐条复核 109 次有效调用。原五个核心持续被其他求解器占用，另两个物理核心在连续 16 次采样中均未被 ABC 占用。旧队列停止派发后，最后一次求解自然结束，全部已启动调用均有结果或先前保留的中断记录。
