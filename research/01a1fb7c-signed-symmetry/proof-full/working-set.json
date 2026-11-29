@@ -1,0 +1,1226 @@
+{
+  "run_sha256": "9753890909a41358e7364c50b4a4070f8b43e3e2d752f448e5f4eed1d4304ac0",
+  "sample_sha256": "d5642041757b9e58cee2c9b97c5cb12c3a55ea264d281388aa34ed58829a84a6",
+  "unmatched_observations": 87,
+  "by_arm": {
+    "3": {
+      "total": 208,
+      "observed": 144,
+      "highest_observed_bytes": 77688832
+    },
+    "5": {
+      "total": 208,
+      "observed": 57,
+      "highest_observed_bytes": 639852544
+    }
+  },
+  "paired_observed": 57,
+  "runs": [
+    {
+      "truth": "0016",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 34189312
+    },
+    {
+      "truth": "0017",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 34213888
+    },
+    {
+      "truth": "0116",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 55590912
+    },
+    {
+      "truth": "0116",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639746048
+    },
+    {
+      "truth": "0117",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53923840
+    },
+    {
+      "truth": "0117",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 88158208
+    },
+    {
+      "truth": "0118",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 42606592
+    },
+    {
+      "truth": "0119",
+      "arm": "3",
+      "observations": 7,
+      "peak_at_sample_bytes": 45248512
+    },
+    {
+      "truth": "011a",
+      "arm": "3",
+      "observations": 10,
+      "peak_at_sample_bytes": 39473152
+    },
+    {
+      "truth": "011b",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 35766272
+    },
+    {
+      "truth": "012c",
+      "arm": "3",
+      "observations": 10,
+      "peak_at_sample_bytes": 43266048
+    },
+    {
+      "truth": "012d",
+      "arm": "3",
+      "observations": 8,
+      "peak_at_sample_bytes": 42020864
+    },
+    {
+      "truth": "012f",
+      "arm": "3",
+      "observations": 6,
+      "peak_at_sample_bytes": 37576704
+    },
+    {
+      "truth": "013c",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 36163584
+    },
+    {
+      "truth": "013f",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 28266496
+    },
+    {
+      "truth": "0168",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52363264
+    },
+    {
+      "truth": "0168",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 42360832
+    },
+    {
+      "truth": "0169",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 57769984
+    },
+    {
+      "truth": "016a",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49111040
+    },
+    {
+      "truth": "016a",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639168512
+    },
+    {
+      "truth": "016b",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51638272
+    },
+    {
+      "truth": "016e",
+      "arm": "3",
+      "observations": 3,
+      "peak_at_sample_bytes": 38658048
+    },
+    {
+      "truth": "016f",
+      "arm": "3",
+      "observations": 5,
+      "peak_at_sample_bytes": 40595456
+    },
+    {
+      "truth": "017e",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 36327424
+    },
+    {
+      "truth": "017f",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 36925440
+    },
+    {
+      "truth": "0182",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 39010304
+    },
+    {
+      "truth": "0183",
+      "arm": "3",
+      "observations": 5,
+      "peak_at_sample_bytes": 36327424
+    },
+    {
+      "truth": "0186",
+      "arm": "3",
+      "observations": 7,
+      "peak_at_sample_bytes": 40869888
+    },
+    {
+      "truth": "0187",
+      "arm": "3",
+      "observations": 5,
+      "peak_at_sample_bytes": 43012096
+    },
+    {
+      "truth": "018b",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 34086912
+    },
+    {
+      "truth": "018f",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 35500032
+    },
+    {
+      "truth": "0196",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 54558720
+    },
+    {
+      "truth": "0196",
+      "arm": "5",
+      "observations": 2,
+      "peak_at_sample_bytes": 639832064
+    },
+    {
+      "truth": "0197",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51191808
+    },
+    {
+      "truth": "0197",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 394223616
+    },
+    {
+      "truth": "019a",
+      "arm": "3",
+      "observations": 9,
+      "peak_at_sample_bytes": 43859968
+    },
+    {
+      "truth": "019b",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53211136
+    },
+    {
+      "truth": "019e",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 45273088
+    },
+    {
+      "truth": "019f",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 45608960
+    },
+    {
+      "truth": "01ac",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49725440
+    },
+    {
+      "truth": "01ad",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51888128
+    },
+    {
+      "truth": "01ad",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 65687552
+    },
+    {
+      "truth": "01bc",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50569216
+    },
+    {
+      "truth": "01bc",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639201280
+    },
+    {
+      "truth": "01bd",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51187712
+    },
+    {
+      "truth": "01bd",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 367149056
+    },
+    {
+      "truth": "01be",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 30466048
+    },
+    {
+      "truth": "01bf",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 28160000
+    },
+    {
+      "truth": "01e8",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50585600
+    },
+    {
+      "truth": "01e8",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 230227968
+    },
+    {
+      "truth": "01e9",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 54530048
+    },
+    {
+      "truth": "01e9",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 321380352
+    },
+    {
+      "truth": "01ea",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 33206272
+    },
+    {
+      "truth": "01eb",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 33308672
+    },
+    {
+      "truth": "033d",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53006336
+    },
+    {
+      "truth": "0358",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 32792576
+    },
+    {
+      "truth": "035e",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 36483072
+    },
+    {
+      "truth": "0368",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52924416
+    },
+    {
+      "truth": "0368",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 488333312
+    },
+    {
+      "truth": "0369",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 34066432
+    },
+    {
+      "truth": "036a",
+      "arm": "3",
+      "observations": 5,
+      "peak_at_sample_bytes": 39710720
+    },
+    {
+      "truth": "036b",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 33157120
+    },
+    {
+      "truth": "036c",
+      "arm": "3",
+      "observations": 9,
+      "peak_at_sample_bytes": 40472576
+    },
+    {
+      "truth": "036d",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51949568
+    },
+    {
+      "truth": "036d",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639176704
+    },
+    {
+      "truth": "036e",
+      "arm": "3",
+      "observations": 3,
+      "peak_at_sample_bytes": 40505344
+    },
+    {
+      "truth": "036f",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 32526336
+    },
+    {
+      "truth": "037d",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 47415296
+    },
+    {
+      "truth": "037e",
+      "arm": "3",
+      "observations": 6,
+      "peak_at_sample_bytes": 45916160
+    },
+    {
+      "truth": "03c1",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 35962880
+    },
+    {
+      "truth": "03c5",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 33079296
+    },
+    {
+      "truth": "03c6",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 35102720
+    },
+    {
+      "truth": "03d4",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 38621184
+    },
+    {
+      "truth": "03d5",
+      "arm": "3",
+      "observations": 5,
+      "peak_at_sample_bytes": 41504768
+    },
+    {
+      "truth": "03d6",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 32391168
+    },
+    {
+      "truth": "03d7",
+      "arm": "3",
+      "observations": 2,
+      "peak_at_sample_bytes": 37249024
+    },
+    {
+      "truth": "03d8",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51208192
+    },
+    {
+      "truth": "03d8",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639188992
+    },
+    {
+      "truth": "03d9",
+      "arm": "3",
+      "observations": 4,
+      "peak_at_sample_bytes": 41365504
+    },
+    {
+      "truth": "03db",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51597312
+    },
+    {
+      "truth": "0661",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52740096
+    },
+    {
+      "truth": "0661",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639193088
+    },
+    {
+      "truth": "0662",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52404224
+    },
+    {
+      "truth": "0662",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 65613824
+    },
+    {
+      "truth": "0663",
+      "arm": "3",
+      "observations": 9,
+      "peak_at_sample_bytes": 43778048
+    },
+    {
+      "truth": "0667",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 48836608
+    },
+    {
+      "truth": "0669",
+      "arm": "3",
+      "observations": 3,
+      "peak_at_sample_bytes": 41152512
+    },
+    {
+      "truth": "066b",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52924416
+    },
+    {
+      "truth": "066b",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639160320
+    },
+    {
+      "truth": "0672",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52158464
+    },
+    {
+      "truth": "0673",
+      "arm": "3",
+      "observations": 3,
+      "peak_at_sample_bytes": 37736448
+    },
+    {
+      "truth": "0676",
+      "arm": "3",
+      "observations": 3,
+      "peak_at_sample_bytes": 44974080
+    },
+    {
+      "truth": "0678",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 47968256
+    },
+    {
+      "truth": "0678",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639844352
+    },
+    {
+      "truth": "0679",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 46522368
+    },
+    {
+      "truth": "0679",
+      "arm": "5",
+      "observations": 2,
+      "peak_at_sample_bytes": 639852544
+    },
+    {
+      "truth": "067a",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50348032
+    },
+    {
+      "truth": "067a",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639561728
+    },
+    {
+      "truth": "067b",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49590272
+    },
+    {
+      "truth": "067b",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 539176960
+    },
+    {
+      "truth": "067e",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52047872
+    },
+    {
+      "truth": "0691",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52633600
+    },
+    {
+      "truth": "0691",
+      "arm": "5",
+      "observations": 2,
+      "peak_at_sample_bytes": 639098880
+    },
+    {
+      "truth": "0693",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50540544
+    },
+    {
+      "truth": "0693",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 169988096
+    },
+    {
+      "truth": "0697",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51466240
+    },
+    {
+      "truth": "06b0",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52957184
+    },
+    {
+      "truth": "06b0",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 74248192
+    },
+    {
+      "truth": "06b1",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49618944
+    },
+    {
+      "truth": "06b1",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 322060288
+    },
+    {
+      "truth": "06b2",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 54865920
+    },
+    {
+      "truth": "06b2",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 353431552
+    },
+    {
+      "truth": "06b3",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 46759936
+    },
+    {
+      "truth": "06b3",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 541126656
+    },
+    {
+      "truth": "06b4",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 48439296
+    },
+    {
+      "truth": "06b4",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 321912832
+    },
+    {
+      "truth": "06b5",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49487872
+    },
+    {
+      "truth": "06b5",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639750144
+    },
+    {
+      "truth": "06b6",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49360896
+    },
+    {
+      "truth": "06b7",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51011584
+    },
+    {
+      "truth": "06b7",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 217501696
+    },
+    {
+      "truth": "06b9",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52854784
+    },
+    {
+      "truth": "06b9",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 34459648
+    },
+    {
+      "truth": "06bd",
+      "arm": "3",
+      "observations": 4,
+      "peak_at_sample_bytes": 41938944
+    },
+    {
+      "truth": "06f1",
+      "arm": "3",
+      "observations": 7,
+      "peak_at_sample_bytes": 41324544
+    },
+    {
+      "truth": "06f2",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50225152
+    },
+    {
+      "truth": "0776",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50003968
+    },
+    {
+      "truth": "0779",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 54157312
+    },
+    {
+      "truth": "0779",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 638930944
+    },
+    {
+      "truth": "077a",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50184192
+    },
+    {
+      "truth": "077e",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50216960
+    },
+    {
+      "truth": "077e",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 525737984
+    },
+    {
+      "truth": "07b1",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50417664
+    },
+    {
+      "truth": "07b1",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 442789888
+    },
+    {
+      "truth": "07b4",
+      "arm": "3",
+      "observations": 4,
+      "peak_at_sample_bytes": 39137280
+    },
+    {
+      "truth": "07b5",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49561600
+    },
+    {
+      "truth": "07b5",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 72187904
+    },
+    {
+      "truth": "07b6",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49250304
+    },
+    {
+      "truth": "07bc",
+      "arm": "3",
+      "observations": 3,
+      "peak_at_sample_bytes": 39309312
+    },
+    {
+      "truth": "07e0",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 72491008
+    },
+    {
+      "truth": "07e1",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51879936
+    },
+    {
+      "truth": "07e2",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53370880
+    },
+    {
+      "truth": "07e3",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 47808512
+    },
+    {
+      "truth": "07e3",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 215678976
+    },
+    {
+      "truth": "07e6",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 58200064
+    },
+    {
+      "truth": "07f1",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 72765440
+    },
+    {
+      "truth": "1668",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 55930880
+    },
+    {
+      "truth": "1668",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 638955520
+    },
+    {
+      "truth": "1669",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 49573888
+    },
+    {
+      "truth": "1669",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 265379840
+    },
+    {
+      "truth": "166a",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53596160
+    },
+    {
+      "truth": "166a",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639168512
+    },
+    {
+      "truth": "166b",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 72261632
+    },
+    {
+      "truth": "166b",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639172608
+    },
+    {
+      "truth": "166e",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 54697984
+    },
+    {
+      "truth": "166e",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 264462336
+    },
+    {
+      "truth": "167e",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 54456320
+    },
+    {
+      "truth": "167e",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639307776
+    },
+    {
+      "truth": "1681",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 59301888
+    },
+    {
+      "truth": "1681",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639152128
+    },
+    {
+      "truth": "1683",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50294784
+    },
+    {
+      "truth": "1683",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 123514880
+    },
+    {
+      "truth": "1686",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 77688832
+    },
+    {
+      "truth": "1686",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 53067776
+    },
+    {
+      "truth": "1687",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 50446336
+    },
+    {
+      "truth": "1687",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 87846912
+    },
+    {
+      "truth": "1689",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 57966592
+    },
+    {
+      "truth": "168b",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 51097600
+    },
+    {
+      "truth": "168b",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639127552
+    },
+    {
+      "truth": "168e",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53248000
+    },
+    {
+      "truth": "168e",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639045632
+    },
+    {
+      "truth": "1696",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 33030144
+    },
+    {
+      "truth": "1697",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 56963072
+    },
+    {
+      "truth": "1697",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639234048
+    },
+    {
+      "truth": "1698",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53424128
+    },
+    {
+      "truth": "1698",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639205376
+    },
+    {
+      "truth": "1699",
+      "arm": "3",
+      "observations": 7,
+      "peak_at_sample_bytes": 43839488
+    },
+    {
+      "truth": "169a",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 52133888
+    },
+    {
+      "truth": "169a",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 32182272
+    },
+    {
+      "truth": "169b",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53133312
+    },
+    {
+      "truth": "169b",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639115264
+    },
+    {
+      "truth": "169e",
+      "arm": "3",
+      "observations": 10,
+      "peak_at_sample_bytes": 55623680
+    },
+    {
+      "truth": "16a9",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 55361536
+    },
+    {
+      "truth": "16ac",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53817344
+    },
+    {
+      "truth": "16ac",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639213568
+    },
+    {
+      "truth": "16ad",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 55500800
+    },
+    {
+      "truth": "16bc",
+      "arm": "3",
+      "observations": 4,
+      "peak_at_sample_bytes": 38174720
+    },
+    {
+      "truth": "16e9",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 27439104
+    },
+    {
+      "truth": "177e",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53440512
+    },
+    {
+      "truth": "177e",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639172608
+    },
+    {
+      "truth": "178e",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 31404032
+    },
+    {
+      "truth": "1796",
+      "arm": "3",
+      "observations": 9,
+      "peak_at_sample_bytes": 74489856
+    },
+    {
+      "truth": "1798",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53039104
+    },
+    {
+      "truth": "179a",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53035008
+    },
+    {
+      "truth": "179a",
+      "arm": "5",
+      "observations": 12,
+      "peak_at_sample_bytes": 639381504
+    },
+    {
+      "truth": "17ac",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53395456
+    },
+    {
+      "truth": "17ac",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 639168512
+    },
+    {
+      "truth": "19e1",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 74878976
+    },
+    {
+      "truth": "19e3",
+      "arm": "3",
+      "observations": 12,
+      "peak_at_sample_bytes": 53170176
+    },
+    {
+      "truth": "19e3",
+      "arm": "5",
+      "observations": 1,
+      "peak_at_sample_bytes": 64483328
+    },
+    {
+      "truth": "1bd8",
+      "arm": "3",
+      "observations": 1,
+      "peak_at_sample_bytes": 33243136
+    }
+  ]
+}
