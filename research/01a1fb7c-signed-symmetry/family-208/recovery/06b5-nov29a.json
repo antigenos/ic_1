@@ -1,0 +1,31 @@
+{
+  "reason": "Windows interrupted the process before a completed result",
+  "retained_prefix": 2,
+  "discarded": {
+    "start_utc": "2026-11-27T13:55:21.497179+00:00",
+    "binary_sha256": "a40a13294f0708af2a0885f774fd318bbf05ace8cdd0b891c4e2a7c909b46854",
+    "command": [
+      "abc.exe",
+      "-c",
+      "pexact -I 4 -M 2 06b5"
+    ],
+    "timeout_s": 300,
+    "experiment": {
+      "cpu": 8,
+      "arm": "N",
+      "order": 3,
+      "truth": "06b5"
+    },
+    "pid": 26468,
+    "child_affinity": [
+      8
+    ],
+    "returncode": 3221225786,
+    "wall_s": 79.30042049999975,
+    "capped_wall_s": 79.30042049999975,
+    "status": "unverified",
+    "reason": "Author search did not report a completed run",
+    "solver_output": "ABC command line: \"pexact -I 4 -M 2 06b5\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\n",
+    "solver_log_sha256": "6875905b1ec7ad9de59579e8a5a97c7d654c7600bd447d4a3d95ee26d29269fc"
+  }
+}
