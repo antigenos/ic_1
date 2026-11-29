@@ -1,0 +1,189 @@
+{
+  "source_commit": "4de32a055a3ffbec266be76f9c605ca925940189",
+  "pinned_sources": {
+    "abc": {
+      "repository": "allen1236/abc",
+      "commit": "c851fce40d9dde1aaf32b087a0f449751ea070dc",
+      "archive_sha256": "429976b38bbb15fcc2b78bb30d09fafa075783598714a1894fd01ae7a98deafd"
+    },
+    "pexact": {
+      "repository": "cda-tum/ext-pexact",
+      "commit": "7253861c224e7c9de2c802e61c86f89338253544",
+      "archive_sha256": "a8ae0d4886154e61c943ec8dc74fd9a9c9d56e74a19231cbe9ffe2c83937174e"
+    },
+    "tcjap": {
+      "repository": "qmkkk/TCJAP",
+      "commit": "59e5a0e954d6a0a6711b2bdc9898db875ede6889",
+      "archive_sha256": "838936449f40336cd6ca36e70951a6296277dec5cec1d91f338b6d5d173cc385"
+    }
+  },
+  "prebuilt_objects": 0,
+  "author_object_files": 1141,
+  "compiler": "gcc (Rev6, Built by MSYS2 project) 16.2.0",
+  "make": "GNU Make 4.4.1",
+  "builds": [
+    {
+      "step": "original ABC",
+      "elapsed_s": 253.0771031000004
+    },
+    {
+      "step": "support",
+      "elapsed_s": 3.561589300000378
+    },
+    {
+      "step": "reconstruction and symmetry",
+      "elapsed_s": 10.887771299999258
+    },
+    {
+      "step": "cost proof",
+      "elapsed_s": 5.067981199999849
+    }
+  ],
+  "runs": [
+    {
+      "start_utc": "2026-11-29T13:39:10.186201+00:00",
+      "binary_sha256": "0b54fc173324e07c6c6b2a487de195b5eed65186acd8c39a814ac737bc220075",
+      "command": [
+        "abc.exe",
+        "-c",
+        "pexact -I 3 -M 0 96"
+      ],
+      "timeout_s": 300,
+      "experiment": {
+        "cpu": 0,
+        "configuration": "author"
+      },
+      "pid": 6352,
+      "child_affinity": [
+        0
+      ],
+      "returncode": 0,
+      "wall_s": 0.5264612999999372,
+      "capped_wall_s": 0.5264612999999372,
+      "witness": {
+        "truth": "96",
+        "activity": 32,
+        "gates": 2
+      },
+      "status": "solver_completed_verified_witness",
+      "solver_output": "ABC command line: \"pexact -I 3 -M 0 96\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nRealization of given 3-input function using 2 two-input gates complementary=0:\r\n04 = 4'b0110( b 03 )\r\n03 = 4'b0110( a c )\r\nPrinting overall Truth Table...\r\ni=0:01010101\r\ni=1:00110011\r\ni=2:00001111\r\ni=3:01011010\r\ni=4:01101001\r\n\r\n\r\nSwitching Activity=32\r\nNumber of Gates: r=2\r\nTotal runtime =     0.00 sec\r\n",
+      "solver_log_sha256": "9d9a9e4dc03d5832e503284c6c6d61071ca17ceadf2dda345af9a820f480754b"
+    },
+    {
+      "start_utc": "2026-11-29T13:39:10.776805+00:00",
+      "binary_sha256": "0b54fc173324e07c6c6b2a487de195b5eed65186acd8c39a814ac737bc220075",
+      "command": [
+        "abc.exe",
+        "-c",
+        "pexact -I 4 -M 2 0189"
+      ],
+      "timeout_s": 300,
+      "experiment": {
+        "cpu": 0,
+        "configuration": "author"
+      },
+      "pid": 44460,
+      "child_affinity": [
+        0
+      ],
+      "returncode": 0,
+      "wall_s": 10.320556800000304,
+      "capped_wall_s": 10.320556800000304,
+      "witness": {
+        "truth": "0189",
+        "activity": 304,
+        "gates": 5
+      },
+      "status": "solver_completed_verified_witness",
+      "solver_output": "ABC command line: \"pexact -I 4 -M 2 0189\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nRealization of given 4-input function using 5 two-input gates complementary=1:\r\n08 = 4'b1001( 06 07 )\r\n07 = 4'b1110( a 05 )\r\n06 = 4'b1000( a 04 )\r\n05 = 4'b1110( b c )\r\n04 = 4'b0100( b d )\r\nPrinting overall Truth Table...\r\ni=0:0101010101010101\r\ni=1:0011001100110011\r\ni=2:0000111100001111\r\ni=3:0000000011111111\r\ni=4:0011001100000000\r\ni=5:0011111100111111\r\ni=6:0001000100000000\r\ni=7:0111111101111111\r\ni=8:1001000110000000\r\n\r\n\r\nSwitching Activity=304\r\nNumber of Gates: r=5\r\nTotal runtime =    10.25 sec\r\n",
+      "solver_log_sha256": "76021d1f7e8f0bdfb3a1cfe1afb749c5215bca792097b357cad356d5345f80a7"
+    },
+    {
+      "start_utc": "2026-11-29T13:39:21.176893+00:00",
+      "binary_sha256": "538e8e79e36b61d7eea10afb4db54184d6af82ea15764ba8b38d4e3bf3413e0d",
+      "command": [
+        "abc.exe",
+        "-c",
+        "pexact -I 4 -M 2 0189"
+      ],
+      "timeout_s": 300,
+      "experiment": {
+        "cpu": 0,
+        "configuration": "support"
+      },
+      "pid": 37096,
+      "child_affinity": [
+        0
+      ],
+      "returncode": 0,
+      "wall_s": 1.8288588000004893,
+      "capped_wall_s": 1.8288588000004893,
+      "witness": {
+        "truth": "0189",
+        "activity": 304,
+        "gates": 5
+      },
+      "status": "solver_completed_verified_witness",
+      "solver_output": "ABC command line: \"pexact -I 4 -M 2 0189\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nRealization of given 4-input function using 5 two-input gates complementary=1:\r\n08 = 4'b1001( 06 07 )\r\n07 = 4'b1110( b 04 )\r\n06 = 4'b1000( b 05 )\r\n05 = 4'b0100( a d )\r\n04 = 4'b1110( a c )\r\nPrinting overall Truth Table...\r\ni=0:0101010101010101\r\ni=1:0011001100110011\r\ni=2:0000111100001111\r\ni=3:0000000011111111\r\ni=4:0101111101011111\r\ni=5:0101010100000000\r\ni=6:0001000100000000\r\ni=7:0111111101111111\r\ni=8:1001000110000000\r\n\r\n\r\nSwitching Activity=304\r\nNumber of Gates: r=5\r\nTotal runtime =     1.32 sec\r\n",
+      "solver_log_sha256": "5d1abed2bcb24981973fc7bb3f3e6a84ccaefc6f0354c355b780fbbe1eac6aa9"
+    },
+    {
+      "start_utc": "2026-11-29T13:39:23.066957+00:00",
+      "binary_sha256": "26c03fcc897750df93406527ec5aa1f5ee16365d7016fe839cab5490710b6ab6",
+      "command": [
+        "abc.exe",
+        "-c",
+        "pexact -I 4 -M 2 0189"
+      ],
+      "timeout_s": 300,
+      "experiment": {
+        "cpu": 0,
+        "configuration": "reconstruction"
+      },
+      "pid": 10152,
+      "child_affinity": [
+        0
+      ],
+      "returncode": 0,
+      "wall_s": 1.021702500000174,
+      "capped_wall_s": 1.021702500000174,
+      "witness": {
+        "truth": "0189",
+        "activity": 304,
+        "gates": 5
+      },
+      "status": "solver_completed_verified_witness",
+      "solver_output": "ABC command line: \"pexact -I 4 -M 2 0189\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nRealization of given 4-input function using 5 two-input gates complementary=1:\r\n08 = 4'b1001( 06 07 )\r\n07 = 4'b1110( c 05 )\r\n06 = 4'b1000( a 04 )\r\n05 = 4'b1110( a b )\r\n04 = 4'b0100( b d )\r\nPrinting overall Truth Table...\r\ni=0:0101010101010101\r\ni=1:0011001100110011\r\ni=2:0000111100001111\r\ni=3:0000000011111111\r\ni=4:0011001100000000\r\ni=5:0111011101110111\r\ni=6:0001000100000000\r\ni=7:0111111101111111\r\ni=8:1001000110000000\r\n\r\n\r\nSwitching Activity=304\r\nNumber of Gates: r=5\r\nTotal runtime =     0.81 sec\r\n",
+      "solver_log_sha256": "31e9c8b41c34e388f6672717a19c51e24317e65b03da9cafd9c26cde2e35961b"
+    },
+    {
+      "start_utc": "2026-11-29T13:39:24.154771+00:00",
+      "binary_sha256": "8353187d5ce65d67d92adfe9d9d7eafd14ae81ec60d6390033fe8ea02cacf764",
+      "command": [
+        "abc.exe",
+        "-c",
+        "pexact -I 4 -M 2 0189"
+      ],
+      "timeout_s": 300,
+      "experiment": {
+        "cpu": 0,
+        "configuration": "cost"
+      },
+      "pid": 45288,
+      "child_affinity": [
+        0
+      ],
+      "returncode": 0,
+      "wall_s": 0.153804499999751,
+      "capped_wall_s": 0.153804499999751,
+      "witness": {
+        "truth": "0189",
+        "activity": 304,
+        "gates": 5
+      },
+      "status": "solver_completed_verified_witness",
+      "solver_output": "ABC command line: \"pexact -I 4 -M 2 0189\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nPREFIX cap=302 states=218 score=-1\r\nPREFIX cap=366 states=2904 score=304\r\nPREFIX author_verified=pins cost=304 gates=5\r\nRealization of given 4-input function using 5 two-input gates complementary=1:\r\n08 = 4'b1011( 05 07 )\r\n07 = 4'b0010( d 06 )\r\n06 = 4'b1000( a b )\r\n05 = 4'b1110( b 04 )\r\n04 = 4'b1110( a c )\r\nPrinting overall Truth Table...\r\ni=0:0101010101010101\r\ni=1:0011001100110011\r\ni=2:0000111100001111\r\ni=3:0000000011111111\r\ni=4:0101111101011111\r\ni=5:0111111101111111\r\ni=6:0001000100010001\r\ni=7:0001000100000000\r\ni=8:1001000110000000\r\n\r\n\r\nSwitching Activity=304\r\nNumber of Gates: r=5\r\nTotal runtime =     0.01 sec\r\n",
+      "solver_log_sha256": "38a1d01cbf0766a4bda9a4cc0a6bc89daef6d55d29b1d12bc7e9ad754762a758"
+    }
+  ]
+}
