@@ -1,0 +1,7 @@
+# External-review checks
+
+The research inputs are those from 45a68338b703f27086e453360787c6226460765c. These checks address three questions in the second simulated review. The three-day DATE timeouts, paired cold-build denominator, original adder trace and original tie intervals retain their definitions.
+
+1. Compare removable ends in an attainable set with unused internal wires in a chosen implementation. Use x = a XOR b, y = b XOR c, and z = a XOR c. Validate the identities on every input row and check deletion of each paid truth with the frozen closure routine.
+2. Fix the 520 prefix, the 18 remaining targets, cap 670, witnesses, two-later threshold and structural pruning. Compare the exact operand ceiling with the maximum of the exact ceilings of all classes having the same minority population. Count post-prefix states and reconstruct all 208 optima under both modes. Exclude wall-clock comparisons. Pooling can only weaken a safe rejection test. Report the outcome even if the class identity saves no states.
+3. Keep the adder mapping, fixed implementations, number of vectors, bit order and independent uniform primary-input law. Use exactly two fresh SHAKE-256 design labels, `adder/review2/0` and `adder/review2/1`, each with 65,536 vectors. Report total stable transitions in both networks, check every primary output and shared node, and compute both endpoints for independent-per-cut ties on each trace. Publish both outcomes, irrespective of sign. The extrema are computed on the evaluated trace. These are repeat traces of the same law and circuit.
