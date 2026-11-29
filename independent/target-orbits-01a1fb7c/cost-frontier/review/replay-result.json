@@ -1,0 +1,50 @@
+[
+  {
+    "budget": 304,
+    "visited": 147,
+    "table_sha256": "c07d04957eaa8dfeb114b00e63ecfcf6c4d19fe4a3f2633fec7b230fa9ea9ea9",
+    "classes": 208,
+    "certified": {
+      "uniform": 41,
+      "population": 41,
+      "flat_crossing": 44,
+      "full": 47
+    },
+    "example_177e": {
+      "unseen": {
+        "uniform": 338,
+        "population": 338,
+        "flat_crossing": 386,
+        "full": 394
+      },
+      "best_witness": null
+    }
+  },
+  {
+    "budget": 520,
+    "visited": 170970,
+    "table_sha256": "3586b0b7b57a7435eae2ed6b58615531ce7781fec1a5fb9f807387d6593021ea",
+    "classes": 208,
+    "certified": {
+      "uniform": 187,
+      "population": 187,
+      "flat_crossing": 187,
+      "full": 190
+    },
+    "example_177e": {
+      "unseen": {
+        "uniform": 552,
+        "population": 552,
+        "flat_crossing": 552,
+        "full": 578
+      },
+      "best_witness": 576,
+      "circuit": "Realization of given 4-input function using 6 two-input gates complementary=0:\n09 = 4'b0110( 05 08 )\n08 = 4'b1110( 06 07 )\n07 = 4'b0110( c 04 )\n06 = 4'b0110( c d )\n05 = 4'b1000( a b )\n04 = 4'b0110( a b )\nSwitching Activity=576",
+      "checked": {
+        "truth": "177e",
+        "activity": 576,
+        "gates": 6
+      }
+    }
+  }
+]
