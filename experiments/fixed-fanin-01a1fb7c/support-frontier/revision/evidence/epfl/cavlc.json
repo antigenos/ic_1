@@ -1,0 +1,187 @@
+{
+  "design": "cavlc",
+  "group": "random_control",
+  "source_sha256": "125e0fdeb41ccadac5e6ada71f3c416fd026cfcbc8e75ad1c6b57ddc2b100f31",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 913,
+  "eligible": 53,
+  "cuts": 49,
+  "pre": {
+    "source_sha256": "125e0fdeb41ccadac5e6ada71f3c416fd026cfcbc8e75ad1c6b57ddc2b100f31",
+    "cut_sha256": "8184dbcafaa7fa56fbe7d69f596c794a4d52d1e280a3ab416618c506f878bfed",
+    "cuts": 49,
+    "size_changes": 27,
+    "sharing_changes": 11,
+    "cpu": 24,
+    "areas": [
+      693,
+      693,
+      704
+    ],
+    "depths": [
+      16,
+      16,
+      16
+    ],
+    "training_savings": [
+      [
+        1701,
+        1812,
+        2011,
+        1791
+      ],
+      [
+        1255,
+        1279,
+        1302,
+        1129
+      ]
+    ],
+    "training_counts": [
+      468822,
+      461507,
+      456542
+    ],
+    "panels": [
+      [
+        232860,
+        229343,
+        227096
+      ],
+      [
+        232488,
+        228900,
+        226680
+      ],
+      [
+        234181,
+        230723,
+        228462
+      ],
+      [
+        235895,
+        232225,
+        229879
+      ],
+      [
+        232958,
+        229306,
+        227041
+      ],
+      [
+        233872,
+        230441,
+        228236
+      ],
+      [
+        232799,
+        229304,
+        227019
+      ],
+      [
+        234052,
+        230539,
+        228171
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 0.6161994999999933,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/random_control/cavlc.aig\" \"cavlc-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.05 sec",
+        "sha256": "95b2ef1203c2184b9964089c9281d447d21677783598e9e26e29e82be536b8f4"
+      },
+      {
+        "wall_s": 0.6544561999999132,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/random_control/cavlc.aig\" \"cavlc-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.07 sec",
+        "sha256": "56c6bba11f913a00736c64f0ffe35ba286cb8f07f135d25244ab57c581f0bd0c"
+      }
+    ],
+    "fit_s": 0.04994469999996909,
+    "total_s": 1.4269414999998844
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "125e0fdeb41ccadac5e6ada71f3c416fd026cfcbc8e75ad1c6b57ddc2b100f31",
+        "sha256": "5f60c2be15d25995b74d5e4eb7bcf021a0800175ce15e9f42cf9e2703d8b6ff9",
+        "gates": 687,
+        "depth": 16,
+        "rewrite_s": 0.6760541999992711,
+        "cec": {
+          "wall_s": 0.4364073999986431,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/cavlc.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.04 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "95b2ef1203c2184b9964089c9281d447d21677783598e9e26e29e82be536b8f4",
+        "sha256": "c8c002e8292ec9ba3e2445b18867eee52b8873216a04bb43c3767082eeab8d15",
+        "gates": 687,
+        "depth": 16,
+        "rewrite_s": 0.6507696999997279,
+        "cec": {
+          "wall_s": 0.5107092999987799,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/cavlc.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.01 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "56c6bba11f913a00736c64f0ffe35ba286cb8f07f135d25244ab57c581f0bd0c",
+        "sha256": "2299f6a138ca6f8c22db0f68e54767d0db35f3b71c571084c2644817b6cd97c6",
+        "gates": 687,
+        "depth": 16,
+        "rewrite_s": 0.5008546000008209,
+        "cec": {
+          "wall_s": 0.4585938000000169,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/cavlc.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.04 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        231658,
+        231658,
+        231865
+      ],
+      [
+        231279,
+        231279,
+        231490
+      ],
+      [
+        233153,
+        233153,
+        233330
+      ],
+      [
+        234689,
+        234689,
+        234842
+      ],
+      [
+        231848,
+        231848,
+        231980
+      ],
+      [
+        232986,
+        232986,
+        233128
+      ],
+      [
+        231560,
+        231560,
+        231711
+      ],
+      [
+        233052,
+        233052,
+        233197
+      ]
+    ]
+  },
+  "wall_s": 3.3336541000007855
+}

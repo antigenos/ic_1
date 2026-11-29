@@ -1,0 +1,187 @@
+{
+  "design": "mem_ctrl",
+  "group": "random_control",
+  "source_sha256": "390d601836717129b903a5ecc8fd96b41d322d26895d666b303c64b796bd0d1d",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 34253,
+  "eligible": 7277,
+  "cuts": 5291,
+  "pre": {
+    "source_sha256": "390d601836717129b903a5ecc8fd96b41d322d26895d666b303c64b796bd0d1d",
+    "cut_sha256": "3e8bdc047cdf75c1ec4fedf37a85f1e687dd215a2161baf44491043b5cb683f0",
+    "cuts": 5291,
+    "size_changes": 2506,
+    "sharing_changes": 829,
+    "cpu": 24,
+    "areas": [
+      46836,
+      46836,
+      47665
+    ],
+    "depths": [
+      114,
+      114,
+      114
+    ],
+    "training_savings": [
+      [
+        349556,
+        351697,
+        348358,
+        343046
+      ],
+      [
+        110788,
+        110671,
+        108864,
+        110394
+      ]
+    ],
+    "training_counts": [
+      31932719,
+      30540062,
+      30099345
+    ],
+    "panels": [
+      [
+        15894548,
+        15207377,
+        14990980
+      ],
+      [
+        15959393,
+        15274555,
+        15061164
+      ],
+      [
+        15946476,
+        15259174,
+        15041028
+      ],
+      [
+        15931245,
+        15248799,
+        15034891
+      ],
+      [
+        15870644,
+        15191916,
+        14978206
+      ],
+      [
+        15912535,
+        15237169,
+        15024853
+      ],
+      [
+        15915119,
+        15235182,
+        15020430
+      ],
+      [
+        15978146,
+        15287832,
+        15067904
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 5.623836900000015,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/random_control/mem_ctrl.aig\" \"mem_ctrl-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     4.74 sec",
+        "sha256": "39b55b602dde82949c751455ee7dcb979b17f3604140ea9c20cbc5fbdf448546"
+      },
+      {
+        "wall_s": 5.918956700000081,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/random_control/mem_ctrl.aig\" \"mem_ctrl-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     5.39 sec",
+        "sha256": "5af3b3475b57977e6c28a7eff42dc3f36ed494f21724d868f1bdc5977c42e492"
+      }
+    ],
+    "fit_s": 3.5741577999999663,
+    "total_s": 24.29250950000005
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "390d601836717129b903a5ecc8fd96b41d322d26895d666b303c64b796bd0d1d",
+        "sha256": "ad632ed7277812f487308d73f2d84c792ace9506efe1884df5f8b98b80827755",
+        "gates": 46769,
+        "depth": 114,
+        "rewrite_s": 1.2812002999999095,
+        "cec": {
+          "wall_s": 2.283915899999556,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/mem_ctrl.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     1.95 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "39b55b602dde82949c751455ee7dcb979b17f3604140ea9c20cbc5fbdf448546",
+        "sha256": "8adbf543d1edb0190067d5d81446bbee2e48ba1e3059ea65fa1e474acbbcf253",
+        "gates": 46726,
+        "depth": 114,
+        "rewrite_s": 0.6897805999997217,
+        "cec": {
+          "wall_s": 2.4406376000006276,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/mem_ctrl.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     2.08 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "5af3b3475b57977e6c28a7eff42dc3f36ed494f21724d868f1bdc5977c42e492",
+        "sha256": "6e4e414b5d8e4d3446c9c03ad816bc3c3eb6c09a16c711eb386671a9483f205f",
+        "gates": 46727,
+        "depth": 114,
+        "rewrite_s": 0.7528335999995761,
+        "cec": {
+          "wall_s": 2.43816710000101,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/mem_ctrl.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     2.04 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        15881208,
+        15875950,
+        15802383
+      ],
+      [
+        15945855,
+        15941616,
+        15868051
+      ],
+      [
+        15933040,
+        15928340,
+        15854761
+      ],
+      [
+        15918698,
+        15915861,
+        15842871
+      ],
+      [
+        15856046,
+        15852090,
+        15778335
+      ],
+      [
+        15897641,
+        15893938,
+        15821098
+      ],
+      [
+        15899644,
+        15894567,
+        15820489
+      ],
+      [
+        15966560,
+        15961619,
+        15886106
+      ]
+    ]
+  },
+  "wall_s": 11.559554400000707
+}

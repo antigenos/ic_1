@@ -1,0 +1,187 @@
+{
+  "design": "log2",
+  "group": "arithmetic",
+  "source_sha256": "146f031921372d0dc47c73ad2c82ce4e7413caff725204b7938a4cf61b1f15cb",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 22919,
+  "eligible": 1962,
+  "cuts": 1307,
+  "pre": {
+    "source_sha256": "146f031921372d0dc47c73ad2c82ce4e7413caff725204b7938a4cf61b1f15cb",
+    "cut_sha256": "4a936cb2d12255543a2ff7d2a4a87e5a04b33583a9d089d723ddabd728ac4490",
+    "cuts": 1307,
+    "size_changes": 756,
+    "sharing_changes": 0,
+    "cpu": 24,
+    "areas": [
+      32060,
+      32060,
+      32060
+    ],
+    "depths": [
+      444,
+      444,
+      444
+    ],
+    "training_savings": [
+      [
+        28488,
+        28233,
+        27089,
+        26014
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "training_counts": [
+      21903977,
+      21794153,
+      21794153
+    ],
+    "panels": [
+      [
+        10915005,
+        10869758,
+        10869758
+      ],
+      [
+        10950932,
+        10903325,
+        10903325
+      ],
+      [
+        10977719,
+        10931365,
+        10931365
+      ],
+      [
+        10973073,
+        10926772,
+        10926772
+      ],
+      [
+        10962787,
+        10919475,
+        10919475
+      ],
+      [
+        10976120,
+        10930481,
+        10930481
+      ],
+      [
+        10945206,
+        10896461,
+        10896461
+      ],
+      [
+        10945784,
+        10899434,
+        10899434
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 5.777397400000041,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/arithmetic/log2.aig\" \"log2-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     4.95 sec",
+        "sha256": "69ef8f5b33b9df9e5ec0b94961abc2d4e86d935fea2ac571d0b34c46ae9f6664"
+      },
+      {
+        "wall_s": 7.117766099999926,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/arithmetic/log2.aig\" \"log2-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     6.31 sec",
+        "sha256": "69ef8f5b33b9df9e5ec0b94961abc2d4e86d935fea2ac571d0b34c46ae9f6664"
+      }
+    ],
+    "fit_s": 0.9987444999999298,
+    "total_s": 18.508806800000002
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "146f031921372d0dc47c73ad2c82ce4e7413caff725204b7938a4cf61b1f15cb",
+        "sha256": "c999cdaf1f31b498a07ca41296afef07ab921d66c66591ce6171eb9cc3eeb3e0",
+        "gates": 31310,
+        "depth": 408,
+        "rewrite_s": 1.9362655000004452,
+        "cec": {
+          "wall_s": 6.193376200000785,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/log2.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     5.89 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "69ef8f5b33b9df9e5ec0b94961abc2d4e86d935fea2ac571d0b34c46ae9f6664",
+        "sha256": "90739ec8afa2df6815d8d6a630f516389d8a5e4baf7343819443b83c538697b8",
+        "gates": 31306,
+        "depth": 408,
+        "rewrite_s": 1.1604492000005848,
+        "cec": {
+          "wall_s": 6.2999359000004915,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/log2.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     5.75 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "69ef8f5b33b9df9e5ec0b94961abc2d4e86d935fea2ac571d0b34c46ae9f6664",
+        "sha256": "5e376b5544ba1d358f6dcb42562ee916c997c259fc9913642d769c4724b876ed",
+        "gates": 31306,
+        "depth": 408,
+        "rewrite_s": 1.178311899999244,
+        "cec": {
+          "wall_s": 6.960765800000445,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/log2.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     5.55 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        9686762,
+        9686956,
+        9686956
+      ],
+      [
+        9723305,
+        9723422,
+        9723422
+      ],
+      [
+        9741202,
+        9740860,
+        9740860
+      ],
+      [
+        9739311,
+        9739132,
+        9739132
+      ],
+      [
+        9731215,
+        9730641,
+        9730641
+      ],
+      [
+        9743991,
+        9744435,
+        9744435
+      ],
+      [
+        9720882,
+        9720859,
+        9720859
+      ],
+      [
+        9717968,
+        9717940,
+        9717940
+      ]
+    ]
+  },
+  "wall_s": 24.82280820000051
+}

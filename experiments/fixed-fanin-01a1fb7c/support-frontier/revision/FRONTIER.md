@@ -39,6 +39,10 @@ k 叶析取子树的根也付费。按引理一，k−1 个节点至少付 P(k)�
 | Zhou、Wong，Exact Gate Decomposition for Low-Power Technology Mapping，§2–4 | 分解给定多输入门为二叉树，按概率/分解代价求树内最优 | 把两个组各自作门树分解后得到该例的 192；上层固定的树分解不表达跨支路共享 H | 本文证明包括所有二输入门的最少门数表示，随后放开扇出，在所有 DAG 中证明下界 |
 | Wang、Vrudhula，ICCAD 1996 | 局部逻辑蕴涵定位可加入的冗余门/连接，权衡活动和时延 | 屏蔽条件给出上述同功能变换，可构造 182；未将手推结果计为作者程序运行 | 既有变换说明增加冗余可能降活动；其搜索目标不提供该族的全局最优证明 |
 | Lee、Jiang、Mishchenko、Brayton，IWLS 2019 | 枚举小函数最小无扇出结构，目标是门数 | 枚举树结构后可另行对各结构打活动量分 | 无扇出结构覆盖最小门数端，另一个端点使用内部共享 |
+| Lozhkin、Shupletsov，2014/2015 | 一般有限完备基上研究最坏函数的 Shannon 渐近界，构造兼顾复杂度与线性活动量的电路 | 给渐近存在性估计；不能从该估计读出此例的两个具体费用 | 本文给指定函数族在有限 n 下的等号和完整离散前沿。[理论原文](https://kpfu.ru/portal/docs/F2087780960/156_3_phys_mat_8.pdf) |
+| Carloni 等，ICCAD 1997 | 根据输入轨迹优化多级网络，利用输入相关性 | 同一轨迹可以给不同实现评分。工况可以改变树与共享 DAG 的排序 | 轨迹驱动是已有思想。本文的均匀精确前沿和同额外门预算下的有界穷举比较，分别给出模型内证明和推广边界。[作者全文](https://sld.cs.columbia.edu/pubs/carloni_iccad97.pdf) |
+
+将例题的真值表 8880 输入锁定版 DATE 原生入口 pexact -I 4 -M 2，实际得到四个门、费用 182。独立模拟器逐行验证。三门最优 192 来自引理二，亦经通用 AIG 树搜索核验。[原生返回电路](evidence/example-solver.txt) · [核验及运行设置](evidence/example-date.json)
 
 [DATE 作者全文](https://www.cda.cit.tum.de/files/eda/2026_date_exact_synthesis_with_optimal_switching_activity.pdf) · [TCJAP 作者公开核心](https://github.com/qmkkk/TCJAP/tree/59e5a0e954d6a0a6711b2bdc9898db875ede6889) · [Zhou 与 Wong 全文](https://www.cs.utexas.edu/ftp/techreports/tr97-21.pdf) · [Wang 与 Vrudhula 全文](https://www.cecs.uci.edu/~papers/compendium94-03/papers/1996/iccad96/pdffiles/05a_3.pdf) · [IWLS 枚举研究](https://people.eecs.berkeley.edu/~alanmi/publications/2019/iwls19_funenum.pdf)
 

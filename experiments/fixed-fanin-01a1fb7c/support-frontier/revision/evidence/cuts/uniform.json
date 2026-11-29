@@ -1,0 +1,227 @@
+[
+  {
+    "n": 4,
+    "extra": 0,
+    "complete": true,
+    "cost": 270,
+    "endpoint": {
+      "objective": "size",
+      "gate_count": 3,
+      "activity": 192,
+      "gates": [
+        [
+          2,
+          3,
+          14
+        ],
+        [
+          0,
+          1,
+          14
+        ],
+        [
+          4,
+          5,
+          4
+        ]
+      ],
+      "complement": 0
+    },
+    "states": 7,
+    "wall_s": 0.00011780000022554304
+  },
+  {
+    "n": 4,
+    "extra": 1,
+    "complete": true,
+    "cost": 260,
+    "endpoint": {
+      "gates": [
+        [
+          2,
+          3,
+          14
+        ],
+        [
+          0,
+          4,
+          14
+        ],
+        [
+          1,
+          5,
+          14
+        ],
+        [
+          4,
+          6,
+          4
+        ]
+      ],
+      "complement": 0,
+      "gate_count": 4
+    },
+    "states": 101,
+    "wall_s": 0.0006564999985130271
+  },
+  {
+    "n": 5,
+    "extra": 0,
+    "complete": true,
+    "cost": 1342,
+    "endpoint": {
+      "objective": "size",
+      "gate_count": 4,
+      "activity": 992,
+      "gates": [
+        [
+          3,
+          4,
+          14
+        ],
+        [
+          0,
+          1,
+          14
+        ],
+        [
+          6,
+          2,
+          14
+        ],
+        [
+          5,
+          7,
+          4
+        ]
+      ],
+      "complement": 0
+    },
+    "states": 20,
+    "wall_s": 0.00031549999948765617
+  },
+  {
+    "n": 5,
+    "extra": 1,
+    "complete": true,
+    "cost": 1140,
+    "endpoint": {
+      "gates": [
+        [
+          3,
+          4,
+          14
+        ],
+        [
+          0,
+          5,
+          14
+        ],
+        [
+          1,
+          6,
+          14
+        ],
+        [
+          2,
+          7,
+          14
+        ],
+        [
+          5,
+          8,
+          4
+        ]
+      ],
+      "complement": 0,
+      "gate_count": 5
+    },
+    "states": 589,
+    "wall_s": 0.004787500000020373
+  },
+  {
+    "n": 6,
+    "extra": 0,
+    "complete": true,
+    "cost": 5918,
+    "endpoint": {
+      "objective": "size",
+      "gate_count": 5,
+      "activity": 4448,
+      "gates": [
+        [
+          4,
+          5,
+          14
+        ],
+        [
+          0,
+          1,
+          14
+        ],
+        [
+          7,
+          2,
+          14
+        ],
+        [
+          8,
+          3,
+          14
+        ],
+        [
+          6,
+          9,
+          4
+        ]
+      ],
+      "complement": 0
+    },
+    "states": 83,
+    "wall_s": 0.0015357000011135824
+  },
+  {
+    "n": 6,
+    "extra": 1,
+    "complete": true,
+    "cost": 4756,
+    "endpoint": {
+      "gates": [
+        [
+          4,
+          5,
+          14
+        ],
+        [
+          0,
+          6,
+          14
+        ],
+        [
+          1,
+          7,
+          14
+        ],
+        [
+          2,
+          8,
+          14
+        ],
+        [
+          3,
+          9,
+          14
+        ],
+        [
+          6,
+          10,
+          4
+        ]
+      ],
+      "complement": 0,
+      "gate_count": 6
+    },
+    "states": 3064,
+    "wall_s": 0.06683889999840176
+  }
+]

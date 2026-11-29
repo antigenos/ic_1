@@ -1,0 +1,187 @@
+{
+  "design": "sqrt",
+  "group": "arithmetic",
+  "source_sha256": "2fdf59877a0f1ceba46a2a3aca5457e05c47ac24ceb69839a4c12d071cf62300",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 8564,
+  "eligible": 126,
+  "cuts": 123,
+  "pre": {
+    "source_sha256": "2fdf59877a0f1ceba46a2a3aca5457e05c47ac24ceb69839a4c12d071cf62300",
+    "cut_sha256": "b36c64ea67baf450aff5c22f9ad81d7430a2f4926eb343db51d249f436285ca7",
+    "cuts": 123,
+    "size_changes": 30,
+    "sharing_changes": 0,
+    "cpu": 24,
+    "areas": [
+      24618,
+      24618,
+      24618
+    ],
+    "depths": [
+      5058,
+      5058,
+      5058
+    ],
+    "training_savings": [
+      [
+        630,
+        675,
+        823,
+        795
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "training_counts": [
+      21199300,
+      21196377,
+      21196377
+    ],
+    "panels": [
+      [
+        10608945,
+        10608051,
+        10608051
+      ],
+      [
+        10592503,
+        10591377,
+        10591377
+      ],
+      [
+        10606962,
+        10606299,
+        10606299
+      ],
+      [
+        10593890,
+        10593025,
+        10593025
+      ],
+      [
+        10650017,
+        10648995,
+        10648995
+      ],
+      [
+        10603685,
+        10602775,
+        10602775
+      ],
+      [
+        10627408,
+        10626422,
+        10626422
+      ],
+      [
+        10608750,
+        10607669,
+        10607669
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 1.4617441000000326,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/arithmetic/sqrt.aig\" \"sqrt-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     1.02 sec",
+        "sha256": "6b09c8b2eb3d673214b46d3aa8b5a907162bedf9278205c8274ba0275e0128bd"
+      },
+      {
+        "wall_s": 1.7424707000000126,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/arithmetic/sqrt.aig\" \"sqrt-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     1.00 sec",
+        "sha256": "6b09c8b2eb3d673214b46d3aa8b5a907162bedf9278205c8274ba0275e0128bd"
+      }
+    ],
+    "fit_s": 0.26347260000000006,
+    "total_s": 6.3160877000000255
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "2fdf59877a0f1ceba46a2a3aca5457e05c47ac24ceb69839a4c12d071cf62300",
+        "sha256": "5bc0a498e295f6207d08b382beb365a3d4ec96bd2586d9d05b6630964e2cb712",
+        "gates": 19441,
+        "depth": 5058,
+        "rewrite_s": 0.8764718999991601,
+        "cec": {
+          "wall_s": 1.1405508000007103,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/sqrt.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.87 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "6b09c8b2eb3d673214b46d3aa8b5a907162bedf9278205c8274ba0275e0128bd",
+        "sha256": "b3584c4d33d805188b0149c9d5ec69c7c30648e9594ab8f66501624b35a8bac2",
+        "gates": 19441,
+        "depth": 5058,
+        "rewrite_s": 0.6891214999996009,
+        "cec": {
+          "wall_s": 1.1072965999992448,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/sqrt.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.85 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "6b09c8b2eb3d673214b46d3aa8b5a907162bedf9278205c8274ba0275e0128bd",
+        "sha256": "a632da3f246b29ed40400058e822569d11a54a0ec7a663eaaccd55111f560641",
+        "gates": 19441,
+        "depth": 5058,
+        "rewrite_s": 0.7132470999986253,
+        "cec": {
+          "wall_s": 1.5084967999991932,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/sqrt.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.89 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        8339450,
+        8339450,
+        8339450
+      ],
+      [
+        8323904,
+        8323904,
+        8323904
+      ],
+      [
+        8335434,
+        8335434,
+        8335434
+      ],
+      [
+        8327685,
+        8327685,
+        8327685
+      ],
+      [
+        8371277,
+        8371277,
+        8371277
+      ],
+      [
+        8334695,
+        8334695,
+        8334695
+      ],
+      [
+        8351762,
+        8351762,
+        8351762
+      ],
+      [
+        8338615,
+        8338615,
+        8338615
+      ]
+    ]
+  },
+  "wall_s": 6.699664300000222
+}

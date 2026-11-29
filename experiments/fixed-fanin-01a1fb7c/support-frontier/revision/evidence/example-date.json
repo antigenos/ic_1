@@ -1,0 +1,20 @@
+{
+  "start_utc": "2026-11-29T10:05:08.066824+00:00",
+  "binary_sha256": "f95f2200f86b76b546e7d2c4b619c2fd207b18dd0658fe3847746493c1a2c6bf",
+  "command": [
+    "abc.exe",
+    "-c",
+    "pexact -I 4 -M 2 8880"
+  ],
+  "timeout_s": 60.0,
+  "pid": 49960,
+  "returncode": 0,
+  "wall_s": 1.6383802999989712,
+  "capped_wall_s": 1.6383802999989712,
+  "witness": {
+    "truth": "8880",
+    "activity": 182,
+    "gates": 4
+  },
+  "status": "solver_completed_verified_witness"
+}

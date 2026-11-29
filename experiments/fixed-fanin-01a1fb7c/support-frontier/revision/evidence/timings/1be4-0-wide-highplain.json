@@ -1,0 +1,16 @@
+{
+  "truth": "1be4",
+  "mode": "wide-highplain",
+  "wall_s": 0.27448890000050596,
+  "capped_s": 0.27448890000050596,
+  "witness": {
+    "truth": "1be4",
+    "activity": 320,
+    "gates": 4
+  },
+  "status": "solved",
+  "peak_working_set_bytes": 23379968,
+  "cpu": 2,
+  "sha256": "4cee3ebc9f4616bd06262d9884f7ab588c3f8dcca3bab1724b37ed2bdf47f737",
+  "output": "ABC command line: \"pexact -I 4 -M 2 1be4\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nFF_BOUND complete=1 found=1 paid=320 nodes=63574 pruned=0\nFF_NATIVE gates=4 activity=320\nRealization of given 4-input function using 4 two-input gates complementary=0:\n07 = 4'b0110( 05 06 )\n06 = 4'b0110( d 04 )\n05 = 4'b1000( a c )\n04 = 4'b0010( a b )\nPrinting overall Truth Table...\ni=0:0101010101010101\ni=1:0011001100110011\ni=2:0000111100001111\ni=3:0000000011111111\ni=4:0010001000100010\ni=5:0000010100000101\ni=6:0010001011011101\ni=7:0010011111011000\n\n\nSwitching Activity=320\nNumber of Gates: r=4\nTotal runtime =     0.05 sec\n"
+}

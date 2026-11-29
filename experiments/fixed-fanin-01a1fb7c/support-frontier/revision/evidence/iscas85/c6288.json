@@ -1,0 +1,185 @@
+{
+  "design": "c6288",
+  "group": "iscas85",
+  "source_sha256": "5ee97e74f29f5df4f207b3bb97c3771279f9eacf7b33e5ae386bc401fbeca28f",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "ba32d279461926c6bdb24521391ee988d32d559f",
+  "verilog_sha256": "6b4eb0d897b05be6dd0ff9be649df4d9b483f6c180463a7e5921eca1981d0838",
+  "primitive_labels_removed": 2353,
+  "examined": 0,
+  "eligible": 0,
+  "cuts": 0,
+  "pre": {
+    "source_sha256": "5ee97e74f29f5df4f207b3bb97c3771279f9eacf7b33e5ae386bc401fbeca28f",
+    "cut_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cuts": 0,
+    "size_changes": 0,
+    "sharing_changes": 0,
+    "cpu": 24,
+    "areas": [
+      2337,
+      2337,
+      2337
+    ],
+    "depths": [
+      120,
+      120,
+      120
+    ],
+    "training_savings": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "training_counts": [
+      1855218,
+      1855218,
+      1855218
+    ],
+    "panels": [
+      [
+        924851,
+        924851,
+        924851
+      ],
+      [
+        932365,
+        932365,
+        932365
+      ],
+      [
+        926262,
+        926262,
+        926262
+      ],
+      [
+        929394,
+        929394,
+        929394
+      ],
+      [
+        926343,
+        926343,
+        926343
+      ],
+      [
+        936004,
+        936004,
+        936004
+      ],
+      [
+        927268,
+        927268,
+        927268
+      ],
+      [
+        927867,
+        927867,
+        927867
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "identity": true
+      },
+      {
+        "identity": true
+      }
+    ],
+    "fit_s": 0.002423399999315734,
+    "total_s": 0.1114663999996992
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "5ee97e74f29f5df4f207b3bb97c3771279f9eacf7b33e5ae386bc401fbeca28f",
+        "sha256": "5c6c965b9473b5e5ea74651eea0c281f2782a3de04cba9bea6e6cffd87ca7463",
+        "gates": 2305,
+        "depth": 117,
+        "rewrite_s": 1.0901082000000315,
+        "cec": {
+          "wall_s": 1.1811578999986523,
+          "output": "ABC command line: \"cec -n -T 60 \"c6288.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.57 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "5ee97e74f29f5df4f207b3bb97c3771279f9eacf7b33e5ae386bc401fbeca28f",
+        "sha256": "68cbfd5097018a96ad657bc64127c31b8687bf5ae6930f32e82f34f771e5c916",
+        "gates": 2305,
+        "depth": 117,
+        "rewrite_s": 0.9599335999992036,
+        "cec": {
+          "wall_s": 1.0980259000007209,
+          "output": "ABC command line: \"cec -n -T 60 \"c6288.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.58 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "5ee97e74f29f5df4f207b3bb97c3771279f9eacf7b33e5ae386bc401fbeca28f",
+        "sha256": "e2119b2fb6333efb86047f718d4bfaf67f8b4bbe4f49706095f00f8ba5352ad6",
+        "gates": 2305,
+        "depth": 117,
+        "rewrite_s": 0.8915152999998099,
+        "cec": {
+          "wall_s": 1.0398556000000099,
+          "output": "ABC command line: \"cec -n -T 60 \"c6288.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.58 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        911544,
+        911544,
+        911544
+      ],
+      [
+        918959,
+        918959,
+        918959
+      ],
+      [
+        913221,
+        913221,
+        913221
+      ],
+      [
+        915569,
+        915569,
+        915569
+      ],
+      [
+        912382,
+        912382,
+        912382
+      ],
+      [
+        922460,
+        922460,
+        922460
+      ],
+      [
+        914018,
+        914018,
+        914018
+      ],
+      [
+        914280,
+        914280,
+        914280
+      ]
+    ]
+  },
+  "wall_s": 8.37556290000066
+}

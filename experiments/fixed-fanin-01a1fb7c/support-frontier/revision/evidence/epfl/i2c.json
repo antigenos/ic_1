@@ -1,0 +1,187 @@
+{
+  "design": "i2c",
+  "group": "random_control",
+  "source_sha256": "3f6ab413a3f745c87811fa6565d972146f1f4e6ede78fae71fcb16e469b9b213",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 1154,
+  "eligible": 109,
+  "cuts": 82,
+  "pre": {
+    "source_sha256": "3f6ab413a3f745c87811fa6565d972146f1f4e6ede78fae71fcb16e469b9b213",
+    "cut_sha256": "9ddd35a7106c0c583c5c6d28784f42fb8826fc5dc260bd0903b2cd3797bad983",
+    "cuts": 82,
+    "size_changes": 46,
+    "sharing_changes": 15,
+    "cpu": 24,
+    "areas": [
+      1342,
+      1342,
+      1357
+    ],
+    "depths": [
+      20,
+      20,
+      20
+    ],
+    "training_savings": [
+      [
+        4565,
+        4848,
+        3856,
+        4005
+      ],
+      [
+        2025,
+        1966,
+        1909,
+        1931
+      ]
+    ],
+    "training_counts": [
+      765809,
+      748535,
+      740704
+    ],
+    "panels": [
+      [
+        384139,
+        375272,
+        371390
+      ],
+      [
+        383906,
+        375137,
+        371415
+      ],
+      [
+        380996,
+        371952,
+        367774
+      ],
+      [
+        386549,
+        377671,
+        373775
+      ],
+      [
+        382305,
+        373529,
+        369978
+      ],
+      [
+        383715,
+        374884,
+        370919
+      ],
+      [
+        380207,
+        371859,
+        367952
+      ],
+      [
+        389165,
+        379267,
+        375134
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 0.729240000000118,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/random_control/i2c.aig\" \"i2c-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.05 sec",
+        "sha256": "821dddbf54b91b11d632a27cac83baf3fd68b26f47aa9b17f3e42fcaa570d465"
+      },
+      {
+        "wall_s": 0.6021154999998544,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/random_control/i2c.aig\" \"i2c-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.02 sec",
+        "sha256": "04fb7001870cb77c0433ad0834ff76c58e30e1872c2162f4102387aacb3b28e1"
+      }
+    ],
+    "fit_s": 0.07035309999992023,
+    "total_s": 1.6751383999999234
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "3f6ab413a3f745c87811fa6565d972146f1f4e6ede78fae71fcb16e469b9b213",
+        "sha256": "2714adf1eb51dd3b72ae5c4532c412a434a64c614dbabc442c18a368f828fd9b",
+        "gates": 1230,
+        "depth": 16,
+        "rewrite_s": 0.7820123000001331,
+        "cec": {
+          "wall_s": 0.5039037999995344,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/i2c.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.05 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "821dddbf54b91b11d632a27cac83baf3fd68b26f47aa9b17f3e42fcaa570d465",
+        "sha256": "c64432e2e7141a976513f99f7c8cc47650d5cb9c61c0d9351cd0060cd5d77fc7",
+        "gates": 1230,
+        "depth": 16,
+        "rewrite_s": 0.502642299999934,
+        "cec": {
+          "wall_s": 0.4763939999993454,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/i2c.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.05 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "04fb7001870cb77c0433ad0834ff76c58e30e1872c2162f4102387aacb3b28e1",
+        "sha256": "8d47660c39eeeb7f1afd3df136efc0dbab65352931c0fcee62a8d1d0040e050d",
+        "gates": 1231,
+        "depth": 17,
+        "rewrite_s": 0.47457679999934044,
+        "cec": {
+          "wall_s": 0.4493631000004825,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/i2c.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.05 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        361208,
+        361256,
+        361326
+      ],
+      [
+        360409,
+        360441,
+        360471
+      ],
+      [
+        357953,
+        358024,
+        358074
+      ],
+      [
+        363275,
+        363307,
+        363367
+      ],
+      [
+        359306,
+        359377,
+        359439
+      ],
+      [
+        361154,
+        361210,
+        361268
+      ],
+      [
+        357821,
+        357822,
+        357906
+      ],
+      [
+        365364,
+        365461,
+        365562
+      ]
+    ]
+  },
+  "wall_s": 3.269462599999315
+}

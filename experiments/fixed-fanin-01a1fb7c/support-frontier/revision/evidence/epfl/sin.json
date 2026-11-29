@@ -1,0 +1,187 @@
+{
+  "design": "sin",
+  "group": "arithmetic",
+  "source_sha256": "e1a649d2eca27337787cb4aed79abe120f49597975beaed8bffd6a329c2664b3",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 3755,
+  "eligible": 248,
+  "cuts": 202,
+  "pre": {
+    "source_sha256": "e1a649d2eca27337787cb4aed79abe120f49597975beaed8bffd6a329c2664b3",
+    "cut_sha256": "b3e2909e711e59e702ec259dd51104298f55da09215dd16d22bf92b4922f55e3",
+    "cuts": 202,
+    "size_changes": 134,
+    "sharing_changes": 0,
+    "cpu": 24,
+    "areas": [
+      5416,
+      5416,
+      5416
+    ],
+    "depths": [
+      225,
+      221,
+      221
+    ],
+    "training_savings": [
+      [
+        9097,
+        8511,
+        8478,
+        8651
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "training_counts": [
+      3651175,
+      3616438,
+      3616438
+    ],
+    "panels": [
+      [
+        1826763,
+        1811457,
+        1811457
+      ],
+      [
+        1826423,
+        1810216,
+        1810216
+      ],
+      [
+        1830481,
+        1814133,
+        1814133
+      ],
+      [
+        1828243,
+        1812093,
+        1812093
+      ],
+      [
+        1825455,
+        1809208,
+        1809208
+      ],
+      [
+        1831808,
+        1815463,
+        1815463
+      ],
+      [
+        1824924,
+        1808390,
+        1808390
+      ],
+      [
+        1829320,
+        1813379,
+        1813379
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 1.609671599999956,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/arithmetic/sin.aig\" \"sin-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     1.12 sec",
+        "sha256": "23daf9509116879f8f601bd3b0add7a92bbb72bc688cd478c4869f5c45e6d777"
+      },
+      {
+        "wall_s": 1.5191014999999197,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/arithmetic/sin.aig\" \"sin-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     1.09 sec",
+        "sha256": "23daf9509116879f8f601bd3b0add7a92bbb72bc688cd478c4869f5c45e6d777"
+      }
+    ],
+    "fit_s": 0.13523720000000594,
+    "total_s": 4.014381599999979
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "e1a649d2eca27337787cb4aed79abe120f49597975beaed8bffd6a329c2664b3",
+        "sha256": "ddb88553ff14d669d6b477e316c29cf75ec357def6d0a6826800e2d3a7d8d06b",
+        "gates": 5250,
+        "depth": 184,
+        "rewrite_s": 0.7129617999999027,
+        "cec": {
+          "wall_s": 0.8309504999997444,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/sin.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.59 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "23daf9509116879f8f601bd3b0add7a92bbb72bc688cd478c4869f5c45e6d777",
+        "sha256": "13e4569de22574502a69529e515f6500a766ba2da4579afca2a67945f306dedb",
+        "gates": 5251,
+        "depth": 184,
+        "rewrite_s": 0.5109089999987191,
+        "cec": {
+          "wall_s": 0.9671327000014571,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/sin.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.68 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "23daf9509116879f8f601bd3b0add7a92bbb72bc688cd478c4869f5c45e6d777",
+        "sha256": "bdf035b4f4e66feb157e59502bf350c21fe8ac71951530129b1417302d99ea32",
+        "gates": 5251,
+        "depth": 184,
+        "rewrite_s": 0.5328357000016695,
+        "cec": {
+          "wall_s": 1.1190483999998833,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/sin.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.65 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        1568723,
+        1569726,
+        1569726
+      ],
+      [
+        1568500,
+        1568792,
+        1568792
+      ],
+      [
+        1571156,
+        1571370,
+        1571370
+      ],
+      [
+        1568840,
+        1568968,
+        1568968
+      ],
+      [
+        1566243,
+        1566444,
+        1566444
+      ],
+      [
+        1570677,
+        1571221,
+        1571221
+      ],
+      [
+        1566368,
+        1566899,
+        1566899
+      ],
+      [
+        1568956,
+        1568877,
+        1568877
+      ]
+    ]
+  },
+  "wall_s": 4.897097700000813
+}

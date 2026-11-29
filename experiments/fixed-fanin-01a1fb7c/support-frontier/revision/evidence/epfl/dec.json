@@ -1,0 +1,183 @@
+{
+  "design": "dec",
+  "group": "random_control",
+  "source_sha256": "38def606e795975e469273411ee9217bc43656c57e6f6eeda3ea640452fa3443",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 0,
+  "eligible": 0,
+  "cuts": 0,
+  "pre": {
+    "source_sha256": "38def606e795975e469273411ee9217bc43656c57e6f6eeda3ea640452fa3443",
+    "cut_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cuts": 0,
+    "size_changes": 0,
+    "sharing_changes": 0,
+    "cpu": 24,
+    "areas": [
+      304,
+      304,
+      304
+    ],
+    "depths": [
+      3,
+      3,
+      3
+    ],
+    "training_savings": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "training_counts": [
+      24076,
+      24076,
+      24076
+    ],
+    "panels": [
+      [
+        12098,
+        12098,
+        12098
+      ],
+      [
+        11962,
+        11962,
+        11962
+      ],
+      [
+        11992,
+        11992,
+        11992
+      ],
+      [
+        12060,
+        12060,
+        12060
+      ],
+      [
+        12036,
+        12036,
+        12036
+      ],
+      [
+        11968,
+        11968,
+        11968
+      ],
+      [
+        12050,
+        12050,
+        12050
+      ],
+      [
+        12010,
+        12010,
+        12010
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "identity": true
+      },
+      {
+        "identity": true
+      }
+    ],
+    "fit_s": 0.0009646000000884669,
+    "total_s": 0.05861059999983809
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "38def606e795975e469273411ee9217bc43656c57e6f6eeda3ea640452fa3443",
+        "sha256": "59b2ce752439785ec5389c3563af348aef58f491ee7b3604f23379fd74e2e664",
+        "gates": 304,
+        "depth": 3,
+        "rewrite_s": 0.5420594000006531,
+        "cec": {
+          "wall_s": 0.382235999999466,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/dec.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "38def606e795975e469273411ee9217bc43656c57e6f6eeda3ea640452fa3443",
+        "sha256": "b8bb11059ec3d183a00b0bb424bb67fddf3ed1ccc761e7194368b604fba0d513",
+        "gates": 304,
+        "depth": 3,
+        "rewrite_s": 0.7174081999983173,
+        "cec": {
+          "wall_s": 0.4494947000002867,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/dec.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "38def606e795975e469273411ee9217bc43656c57e6f6eeda3ea640452fa3443",
+        "sha256": "6690b9cb5c8b96e9177e300cc763b49979076c5d0b379e19e263486761a5d2e8",
+        "gates": 304,
+        "depth": 3,
+        "rewrite_s": 0.7764219000000594,
+        "cec": {
+          "wall_s": 0.42671580000023823,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/dec.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        12098,
+        12098,
+        12098
+      ],
+      [
+        11962,
+        11962,
+        11962
+      ],
+      [
+        11992,
+        11992,
+        11992
+      ],
+      [
+        12060,
+        12060,
+        12060
+      ],
+      [
+        12036,
+        12036,
+        12036
+      ],
+      [
+        11968,
+        11968,
+        11968
+      ],
+      [
+        12050,
+        12050,
+        12050
+      ],
+      [
+        12010,
+        12010,
+        12010
+      ]
+    ]
+  },
+  "wall_s": 3.3373353999995743
+}

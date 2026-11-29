@@ -1,0 +1,160 @@
+{
+  "name": "arbiter",
+  "root": 595,
+  "width": 4,
+  "leaves": [
+    129,
+    588,
+    591,
+    593
+  ],
+  "truth": "0x8a",
+  "arrivals": [
+    0,
+    85,
+    3,
+    1
+  ],
+  "deadline": 87,
+  "source_sha256": "0eacc0a97717bbc91f732ce6814bbfcdefa8a0b65b13ade6f002e35d0e585d82",
+  "cap_s": 30,
+  "generic_complete": true,
+  "states": 122,
+  "sharing_s": 6.639999992330559e-05,
+  "generic_s": 0.0015779000004840782,
+  "arms": {
+    "tree": {
+      "endpoint": {
+        "gates": [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            4,
+            5,
+            4
+          ]
+        ],
+        "complement": 0,
+        "gate_count": 3
+      },
+      "arrival": 87,
+      "training": [
+        621,
+        595,
+        637,
+        568
+      ],
+      "eligible": false,
+      "holdout": [
+        1189,
+        1210,
+        1148,
+        1216,
+        1117,
+        1188,
+        1204,
+        1270
+      ]
+    },
+    "sharing": {
+      "endpoint": {
+        "gates": [
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            4,
+            2,
+            8
+          ],
+          [
+            5,
+            1,
+            2
+          ],
+          [
+            4,
+            6,
+            2
+          ]
+        ],
+        "complement": 0,
+        "gate_count": 4
+      },
+      "arrival": 87,
+      "training": [
+        551,
+        544,
+        544,
+        522
+      ],
+      "eligible": true,
+      "holdout": [
+        1066,
+        1093,
+        1026,
+        1081,
+        1023,
+        1061,
+        1094,
+        1188
+      ]
+    },
+    "generic": {
+      "endpoint": {
+        "gates": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            4,
+            8
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            4,
+            6,
+            2
+          ]
+        ],
+        "complement": 0,
+        "gate_count": 4
+      },
+      "arrival": 87,
+      "training": [
+        551,
+        544,
+        544,
+        522
+      ],
+      "eligible": true,
+      "holdout": [
+        1066,
+        1093,
+        1026,
+        1081,
+        1023,
+        1061,
+        1094,
+        1188
+      ]
+    }
+  }
+}

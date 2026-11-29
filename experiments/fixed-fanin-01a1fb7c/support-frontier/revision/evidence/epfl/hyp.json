@@ -1,0 +1,187 @@
+{
+  "design": "hyp",
+  "group": "arithmetic",
+  "source_sha256": "b0be478cd838b5fb7bb91ee695aae9e5e8a6ddb3035f965461bb709c21386549",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 7249,
+  "eligible": 279,
+  "cuts": 228,
+  "pre": {
+    "source_sha256": "b0be478cd838b5fb7bb91ee695aae9e5e8a6ddb3035f965461bb709c21386549",
+    "cut_sha256": "8e2247d4bf3660320691b1011911c0b61e8a2583a4c5647e3261e6963a0ca6dd",
+    "cuts": 228,
+    "size_changes": 65,
+    "sharing_changes": 0,
+    "cpu": 24,
+    "areas": [
+      214335,
+      214335,
+      214335
+    ],
+    "depths": [
+      24801,
+      24801,
+      24801
+    ],
+    "training_savings": [
+      [
+        2635,
+        2694,
+        2737,
+        2359
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "training_counts": [
+      167229369,
+      167218944,
+      167218944
+    ],
+    "panels": [
+      [
+        83566670,
+        83562864,
+        83562864
+      ],
+      [
+        83613006,
+        83608898,
+        83608898
+      ],
+      [
+        83525407,
+        83521356,
+        83521356
+      ],
+      [
+        83558555,
+        83553723,
+        83553723
+      ],
+      [
+        83548471,
+        83543551,
+        83543551
+      ],
+      [
+        83653293,
+        83649184,
+        83649184
+      ],
+      [
+        83528877,
+        83524312,
+        83524312
+      ],
+      [
+        83544656,
+        83540461,
+        83540461
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 7.170344399999976,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/arithmetic/hyp.aig\" \"hyp-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     5.24 sec",
+        "sha256": "cd0857a23e8c129a927884bd4b0d5ff41913121c731d5c2e44a6a7eb72561039"
+      },
+      {
+        "wall_s": 6.856821300000092,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/arithmetic/hyp.aig\" \"hyp-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     5.70 sec",
+        "sha256": "cd0857a23e8c129a927884bd4b0d5ff41913121c731d5c2e44a6a7eb72561039"
+      }
+    ],
+    "fit_s": 1.4643108000000211,
+    "total_s": 37.33133069999997
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "b0be478cd838b5fb7bb91ee695aae9e5e8a6ddb3035f965461bb709c21386549",
+        "sha256": "2edc3a54d54639ab7d0b60f633011f92386c7deac7d1df28f574268a135503ce",
+        "gates": 214274,
+        "depth": 24801,
+        "rewrite_s": 4.130212000000029,
+        "cec": {
+          "wall_s": 7.534659099999772,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/hyp.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     6.21 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "cd0857a23e8c129a927884bd4b0d5ff41913121c731d5c2e44a6a7eb72561039",
+        "sha256": "96265d37749d82759fd8278e3e5ff8cbf9e66c1feaa6610de5a59170c5b63809",
+        "gates": 214274,
+        "depth": 24801,
+        "rewrite_s": 5.206383700000515,
+        "cec": {
+          "wall_s": 7.270664899999247,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/hyp.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     6.56 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "cd0857a23e8c129a927884bd4b0d5ff41913121c731d5c2e44a6a7eb72561039",
+        "sha256": "9353df395b6d5e0ee758cc289c7203b09131b14461f8e2cc4ade0423bf11304e",
+        "gates": 214274,
+        "depth": 24801,
+        "rewrite_s": 4.9943041000005906,
+        "cec": {
+          "wall_s": 7.487065199999051,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/arithmetic/hyp.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     6.75 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        83553046,
+        83553344,
+        83553344
+      ],
+      [
+        83599170,
+        83599375,
+        83599375
+      ],
+      [
+        83512100,
+        83512075,
+        83512075
+      ],
+      [
+        83545057,
+        83545405,
+        83545405
+      ],
+      [
+        83535429,
+        83535610,
+        83535610
+      ],
+      [
+        83640129,
+        83640221,
+        83640221
+      ],
+      [
+        83515632,
+        83515874,
+        83515874
+      ],
+      [
+        83531247,
+        83531511,
+        83531511
+      ]
+    ]
+  },
+  "wall_s": 44.55915100000129
+}

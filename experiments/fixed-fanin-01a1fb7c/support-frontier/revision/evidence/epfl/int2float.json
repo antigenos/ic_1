@@ -1,0 +1,187 @@
+{
+  "design": "int2float",
+  "group": "random_control",
+  "source_sha256": "ad280bdb8331591998b8184ff70ad00d31184649c245796965fc6777e3016bab",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "examined": 274,
+  "eligible": 40,
+  "cuts": 26,
+  "pre": {
+    "source_sha256": "ad280bdb8331591998b8184ff70ad00d31184649c245796965fc6777e3016bab",
+    "cut_sha256": "0d1c4bde7c3be82b4b0c4c9216ad7877192b1d2c6acce3c2969c2495367184a2",
+    "cuts": 26,
+    "size_changes": 11,
+    "sharing_changes": 5,
+    "cpu": 24,
+    "areas": [
+      260,
+      260,
+      265
+    ],
+    "depths": [
+      16,
+      16,
+      16
+    ],
+    "training_savings": [
+      [
+        1333,
+        1273,
+        1412,
+        1268
+      ],
+      [
+        665,
+        673,
+        838,
+        737
+      ]
+    ],
+    "training_counts": [
+      170942,
+      165656,
+      162743
+    ],
+    "panels": [
+      [
+        85123,
+        82599,
+        81081
+      ],
+      [
+        85257,
+        82866,
+        81321
+      ],
+      [
+        84855,
+        82474,
+        80985
+      ],
+      [
+        85104,
+        82503,
+        80811
+      ],
+      [
+        84241,
+        82029,
+        80454
+      ],
+      [
+        84996,
+        82588,
+        81180
+      ],
+      [
+        85113,
+        82789,
+        81350
+      ],
+      [
+        85621,
+        83381,
+        81980
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 0.6925647000000481,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/random_control/int2float.aig\" \"int2float-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.05 sec",
+        "sha256": "6661dd64f065512d84cef418ea91eac4449de9ee51a0cb9b6b74e6c9a2b091c6"
+      },
+      {
+        "wall_s": 0.5515765999998621,
+        "output": "ABC command line: \"cec -n -T 60 \"../epfl-inputs/random_control/int2float.aig\" \"int2float-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.03 sec",
+        "sha256": "420a03d8c73c3ea0eb586af646e77b86f9558c2564595647c6d407a8cee80494"
+      }
+    ],
+    "fit_s": 0.014858599999797661,
+    "total_s": 1.3340630999998666
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "ad280bdb8331591998b8184ff70ad00d31184649c245796965fc6777e3016bab",
+        "sha256": "2b8ff5d45383ed66d146b563eb5d53daa092884909a7b5c45c3ce7b73d0680cf",
+        "gates": 220,
+        "depth": 15,
+        "rewrite_s": 0.5974454999995942,
+        "cec": {
+          "wall_s": 0.46926800000073854,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/int2float.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.01 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "6661dd64f065512d84cef418ea91eac4449de9ee51a0cb9b6b74e6c9a2b091c6",
+        "sha256": "3cdc2489b6661ac2f26717615732f662619656a8b4a39cf6edde0db287cc844f",
+        "gates": 222,
+        "depth": 15,
+        "rewrite_s": 0.47271770000043034,
+        "cec": {
+          "wall_s": 0.46152619999884337,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/int2float.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.01 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "420a03d8c73c3ea0eb586af646e77b86f9558c2564595647c6d407a8cee80494",
+        "sha256": "a51a0c2c3e2365f22aa27f6a5e8a2573b4fe73062bbe7835f39830a2be1b989d",
+        "gates": 222,
+        "depth": 15,
+        "rewrite_s": 0.5643243000013172,
+        "cec": {
+          "wall_s": 0.46722760000011476,
+          "output": "ABC command line: \"cec -n -T 60 \"../../epfl-inputs/random_control/int2float.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.04 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        71851,
+        72596,
+        72565
+      ],
+      [
+        71975,
+        72705,
+        72595
+      ],
+      [
+        71465,
+        72250,
+        72236
+      ],
+      [
+        71945,
+        72706,
+        72653
+      ],
+      [
+        71109,
+        71886,
+        71848
+      ],
+      [
+        71744,
+        72527,
+        72502
+      ],
+      [
+        71862,
+        72649,
+        72612
+      ],
+      [
+        72211,
+        73029,
+        73054
+      ]
+    ]
+  },
+  "wall_s": 3.0912114000002475
+}

@@ -1,0 +1,189 @@
+{
+  "design": "c5315",
+  "group": "iscas85",
+  "source_sha256": "eee96f519fa9d50646ce0c4432ac71e1c3c8a4dbea159147449a9e5235284a83",
+  "abc_sha256": "86c3e07b703b17dc8703a3edf4ff968fd10e4c8d9baa9287ed979799fa46d833",
+  "git_revision": "ba32d279461926c6bdb24521391ee988d32d559f",
+  "verilog_sha256": "65940ddce297c9f1156c1363a04b3887dbc60a6a0101ce236f141aef13e2830d",
+  "primitive_labels_removed": 1586,
+  "examined": 538,
+  "eligible": 196,
+  "cuts": 115,
+  "pre": {
+    "source_sha256": "eee96f519fa9d50646ce0c4432ac71e1c3c8a4dbea159147449a9e5235284a83",
+    "cut_sha256": "f2fae7df7409c998473fa5f308df1d849eda17a890315e077e8170281cf7dd88",
+    "cuts": 115,
+    "size_changes": 67,
+    "sharing_changes": 0,
+    "cpu": 24,
+    "areas": [
+      1773,
+      1773,
+      1773
+    ],
+    "depths": [
+      38,
+      37,
+      37
+    ],
+    "training_savings": [
+      [
+        2963,
+        3288,
+        3341,
+        3382
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "training_counts": [
+      1263840,
+      1250866,
+      1250866
+    ],
+    "panels": [
+      [
+        634367,
+        628708,
+        628708
+      ],
+      [
+        632252,
+        627004,
+        627004
+      ],
+      [
+        634083,
+        628227,
+        628227
+      ],
+      [
+        634067,
+        628139,
+        628139
+      ],
+      [
+        631198,
+        625154,
+        625154
+      ],
+      [
+        631088,
+        625404,
+        625404
+      ],
+      [
+        635445,
+        629383,
+        629383
+      ],
+      [
+        631768,
+        625944,
+        625944
+      ]
+    ],
+    "pairs_per_panel": 1024,
+    "equivalence": [
+      {
+        "wall_s": 0.8909436000012647,
+        "output": "ABC command line: \"cec -n -T 60 \"c5315.aig\" \"c5315-control.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.08 sec",
+        "sha256": "2099eb1a17f261b02c980355217cdc59444480160bb00f258480f2f448003c5d"
+      },
+      {
+        "wall_s": 0.854344299999866,
+        "output": "ABC command line: \"cec -n -T 60 \"c5315.aig\" \"c5315-sharing.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.09 sec",
+        "sha256": "2099eb1a17f261b02c980355217cdc59444480160bb00f258480f2f448003c5d"
+      }
+    ],
+    "fit_s": 0.016475899999932153,
+    "total_s": 1.8895827999986068
+  },
+  "post": {
+    "arms": [
+      {
+        "label": "original",
+        "input_sha256": "eee96f519fa9d50646ce0c4432ac71e1c3c8a4dbea159147449a9e5235284a83",
+        "sha256": "edd5fb4bc359970dafb4a3f762b63b323cd7e1528fba8de37020b2810fb3c4d0",
+        "gates": 1422,
+        "depth": 35,
+        "rewrite_s": 0.8909514999995736,
+        "cec": {
+          "wall_s": 1.0002227000004495,
+          "output": "ABC command line: \"cec -n -T 60 \"c5315.aig\" \"original-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.39 sec"
+        }
+      },
+      {
+        "label": "control",
+        "input_sha256": "2099eb1a17f261b02c980355217cdc59444480160bb00f258480f2f448003c5d",
+        "sha256": "e8bf2d3ca5b8c34c5f9721ba5789fb03f47d5c9fa0e8598c38a8448166ded69f",
+        "gates": 1424,
+        "depth": 35,
+        "rewrite_s": 0.901278999999704,
+        "cec": {
+          "wall_s": 0.9395089000008738,
+          "output": "ABC command line: \"cec -n -T 60 \"c5315.aig\" \"control-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.22 sec"
+        }
+      },
+      {
+        "label": "sharing",
+        "input_sha256": "2099eb1a17f261b02c980355217cdc59444480160bb00f258480f2f448003c5d",
+        "sha256": "3c15e31d78e4694aa22ac8c71cb34a08b4e5e06f87478ad9b07bcb829dadb99c",
+        "gates": 1424,
+        "depth": 35,
+        "rewrite_s": 0.9001479999988078,
+        "cec": {
+          "wall_s": 0.9461083999995026,
+          "output": "ABC command line: \"cec -n -T 60 \"c5315.aig\" \"sharing-post.aig\"\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.28 sec"
+        }
+      }
+    ],
+    "panels": [
+      [
+        544539,
+        535751,
+        535751
+      ],
+      [
+        542814,
+        534217,
+        534217
+      ],
+      [
+        544755,
+        536036,
+        536036
+      ],
+      [
+        545465,
+        536477,
+        536477
+      ],
+      [
+        541813,
+        532687,
+        532687
+      ],
+      [
+        543359,
+        534951,
+        534951
+      ],
+      [
+        545534,
+        536815,
+        536815
+      ],
+      [
+        543682,
+        534807,
+        534807
+      ]
+    ]
+  },
+  "wall_s": 11.57718130000103
+}

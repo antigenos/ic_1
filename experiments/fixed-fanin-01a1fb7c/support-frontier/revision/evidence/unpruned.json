@@ -1,0 +1,42 @@
+[
+  {
+    "arrivals": [
+      0,
+      1,
+      0
+    ],
+    "deadline": 3,
+    "extra": 0,
+    "targets": 32
+  },
+  {
+    "arrivals": [
+      0,
+      1,
+      0
+    ],
+    "deadline": 3,
+    "extra": 1,
+    "targets": 44
+  },
+  {
+    "arrivals": [
+      0,
+      0,
+      0
+    ],
+    "deadline": 4,
+    "extra": 0,
+    "targets": 32
+  },
+  {
+    "arrivals": [
+      0,
+      0,
+      0
+    ],
+    "deadline": 4,
+    "extra": 1,
+    "targets": 44
+  }
+]
