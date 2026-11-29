@@ -86,6 +86,8 @@ Q/N/V 的实现检查。219 个已归档电路均可重新选择输入相位、�
 
 ```powershell
 $study = 'research/01a1fb7c-signed-symmetry'
+python tools/run_case.py .local/abc/abc.exe 96 .local/author-recheck/xor3 --inputs 3 --mode 0 --seconds 30
+python tools/run_case.py .local/abc/abc.exe 0189 .local/author-recheck/0189 --inputs 4 --mode 2 --seconds 300
 python "$study/build.py" --build-frozen
 python "$study/verify_reproduction.py"
 python "$study/check_symmetry.py"
