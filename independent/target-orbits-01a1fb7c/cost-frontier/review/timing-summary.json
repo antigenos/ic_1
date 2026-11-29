@@ -1,0 +1,120 @@
+{
+  "runs": [
+    {
+      "trial": "01-A",
+      "wall_s": 102.18739409999944,
+      "cpu_s": 50.65625,
+      "peak_MiB": 452.89453125,
+      "final_budget": 662,
+      "states": 8069747
+    },
+    {
+      "trial": "02-B",
+      "wall_s": 26.30605110000033,
+      "cpu_s": 13.109375,
+      "peak_MiB": 116.18359375,
+      "final_budget": 670,
+      "states": 1427146
+    },
+    {
+      "trial": "03-B",
+      "wall_s": 28.95633479999924,
+      "cpu_s": 13.96875,
+      "peak_MiB": 116.2265625,
+      "final_budget": 670,
+      "states": 1427146
+    },
+    {
+      "trial": "04-A",
+      "wall_s": 116.56346440000016,
+      "cpu_s": 53.75,
+      "peak_MiB": 452.80859375,
+      "final_budget": 662,
+      "states": 8069747
+    },
+    {
+      "trial": "05-A",
+      "wall_s": 118.3443630999991,
+      "cpu_s": 54.71875,
+      "peak_MiB": 452.78515625,
+      "final_budget": 662,
+      "states": 8069747
+    },
+    {
+      "trial": "06-B",
+      "wall_s": 27.685173300000315,
+      "cpu_s": 13.546875,
+      "peak_MiB": 116.234375,
+      "final_budget": 670,
+      "states": 1427146
+    },
+    {
+      "trial": "07-B",
+      "wall_s": 28.94175389999873,
+      "cpu_s": 13.921875,
+      "peak_MiB": 116.23828125,
+      "final_budget": 670,
+      "states": 1427146
+    },
+    {
+      "trial": "08-A",
+      "wall_s": 106.67169810000087,
+      "cpu_s": 53.015625,
+      "peak_MiB": 452.8125,
+      "final_budget": 662,
+      "states": 8069747
+    },
+    {
+      "trial": "seed-500",
+      "wall_s": 43.59708050000154,
+      "cpu_s": 21.359375,
+      "peak_MiB": 131.01953125,
+      "final_budget": 676,
+      "states": 1751886
+    },
+    {
+      "trial": "seed-540",
+      "wall_s": 21.922307200000432,
+      "cpu_s": 10.5625,
+      "peak_MiB": 89.109375,
+      "final_budget": 662,
+      "states": 956464
+    }
+  ],
+  "matched_pairs": [
+    {
+      "order": "AB",
+      "wall_ratio": 3.884558488521987,
+      "cpu_ratio": 3.864123957091776
+    },
+    {
+      "order": "BA",
+      "wall_ratio": 4.02549097477638,
+      "cpu_ratio": 3.8478747203579418
+    },
+    {
+      "order": "AB",
+      "wall_ratio": 4.274647726333638,
+      "cpu_ratio": 4.03921568627451
+    },
+    {
+      "order": "BA",
+      "wall_ratio": 3.685737169508775,
+      "cpu_ratio": 3.808080808080808
+    }
+  ],
+  "median": {
+    "A": {
+      "wall_s": 111.61758125000051,
+      "cpu_s": 53.3828125,
+      "peak_MiB": 452.810546875
+    },
+    "B": {
+      "wall_s": 28.313463599999523,
+      "cpu_s": 13.734375,
+      "peak_MiB": 116.23046875
+    }
+  },
+  "median_wall_ratio": 3.9550247316491838,
+  "median_cpu_ratio": 3.8559993387248586
+}

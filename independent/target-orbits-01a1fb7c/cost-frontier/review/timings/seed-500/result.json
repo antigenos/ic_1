@@ -1,0 +1,24 @@
+{
+  "command": [
+    "refine-controlled.exe",
+    "4",
+    "500",
+    "auto",
+    "projected",
+    "table.tsv"
+  ],
+  "binary": "7d5fc1da0c10d4ae10ed0e0e47931f47756b711ee80652d0e5d57a5d18960e4e",
+  "started": "2026-11-29T09:58:52.992260+00:00",
+  "cpu": 20,
+  "host": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "pid": 41484,
+  "exit_code": 0,
+  "wall_s": 43.59708050000154,
+  "cpu_s": 21.359375,
+  "peak_bytes": 137383936,
+  "ended": "2026-11-29T09:59:36.589596+00:00",
+  "stdout": "seed=500 open=33 seed_s=1.59797\nbudget=646 open=1 states=819248 edges=12892708 projected_terminal=7860560 end_pruned=39826 search_s=12.6235\nbudget=676 open=0 states=1751886 edges=32919120 projected_terminal=22021776 end_pruned=76576 search_s=28.5392\nelapsed_s=42.762",
+  "stderr": "",
+  "table_sha256": "5a8f1e3746e82689bc1e69dc96ca00d057845478812e668cbda197b2f13f6a2f"
+}

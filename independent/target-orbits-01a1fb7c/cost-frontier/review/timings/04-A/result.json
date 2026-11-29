@@ -1,0 +1,22 @@
+{
+  "command": [
+    "direct-controlled.exe",
+    "4",
+    "662",
+    "table.tsv"
+  ],
+  "binary": "4b1ab61000a36763e1e9a7d04e245958a2c3821dcae498f06753121c6a483b53",
+  "started": "2026-11-29T09:52:13.929528+00:00",
+  "cpu": 20,
+  "host": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "pid": 55216,
+  "exit_code": 0,
+  "wall_s": 116.56346440000016,
+  "cpu_s": 53.75,
+  "peak_bytes": 474804224,
+  "ended": "2026-11-29T09:54:10.493780+00:00",
+  "stdout": "removed_states=2719689 elapsed_s=115.409",
+  "stderr": "",
+  "table_sha256": "03954bfe4e18e99e2b79a9e46e231c3e9ab75c53ad40376c222c1d9f5fdd9ebb"
+}
