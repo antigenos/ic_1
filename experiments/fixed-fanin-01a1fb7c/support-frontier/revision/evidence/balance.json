@@ -1,0 +1,7 @@
+{
+  "n_min": 4,
+  "n_max": 128,
+  "ordered_group_splits": 7875,
+  "extreme_limit": "9/29",
+  "balanced_limit": "1/2"
+}
