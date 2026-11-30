@@ -1,0 +1,79 @@
+{
+  "cpu": 12,
+  "compiler": "g++ (Rev6, Built by MSYS2 project) 16.2.0",
+  "source_sha256": "ce8619fd56513230484ac03f2fd22895593272588ad55b6f5e5419083534e7a6",
+  "rows": [
+    {
+      "round": 1,
+      "cap": 560,
+      "states": 6414113,
+      "enumeration_s": 12.856942,
+      "wall_s": 14.719276700000023,
+      "output_sha256": "5bf0dcb25e6a146e1db8fdeaf949a6594db1237eaecbd2fd8411ccaf5c5f19c3"
+    },
+    {
+      "round": 1,
+      "cap": 580,
+      "states": 13217739,
+      "enumeration_s": 41.5458172,
+      "wall_s": 47.848905100000025,
+      "output_sha256": "4a6e95761bf2069650d46ecc805437c8a4fb27ea11dc393ed863885b76e96332"
+    },
+    {
+      "round": 1,
+      "cap": 600,
+      "states": 29844408,
+      "enumeration_s": 126.2753486,
+      "wall_s": 148.58627120000006,
+      "output_sha256": "a5d3c4d3c2ffcf62c622f8afe8d3f39cdf079e0110c66529bf8d85d466a2ffa9"
+    },
+    {
+      "round": 2,
+      "cap": 580,
+      "states": 13217739,
+      "enumeration_s": 46.863057,
+      "wall_s": 52.034870299999966,
+      "output_sha256": "5e4df7496edb1e361edf70bfaf5c29c14423f610d4ad7162a86c6d5505e8656b"
+    },
+    {
+      "round": 2,
+      "cap": 600,
+      "states": 29844408,
+      "enumeration_s": 114.280657,
+      "wall_s": 132.75005220000003,
+      "output_sha256": "374a102def0c10ae96d0252a1b3d691e8e4652854190403979ebf3ea6f375ced"
+    },
+    {
+      "round": 2,
+      "cap": 560,
+      "states": 6414113,
+      "enumeration_s": 19.3218366,
+      "wall_s": 22.147935899999993,
+      "output_sha256": "aefd3fcba87d9edf87b5ee8f25ea79a45c6973222af75333da1cb609899da1c0"
+    },
+    {
+      "round": 3,
+      "cap": 600,
+      "states": 29844408,
+      "enumeration_s": 112.8201913,
+      "wall_s": 133.2043544999999,
+      "output_sha256": "909a8514dee81241f66510dcabb87ba0098e9bb6c677f6ab10f8580d516d6415"
+    },
+    {
+      "round": 3,
+      "cap": 560,
+      "states": 6414113,
+      "enumeration_s": 18.1930333,
+      "wall_s": 20.28708100000017,
+      "output_sha256": "86b685c4d5bfc9e17ca91471f3a63358308556c37757fcf65651e593391e038c"
+    },
+    {
+      "round": 3,
+      "cap": 580,
+      "states": 13217739,
+      "enumeration_s": 44.4951997,
+      "wall_s": 50.05245510000009,
+      "output_sha256": "fff8c21054bddc1bae8bf1cd14d73446d8d10c533e5062e9340bc59290d1969b"
+    }
+  ]
+}

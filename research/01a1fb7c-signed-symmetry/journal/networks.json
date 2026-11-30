@@ -1,0 +1,305 @@
+{
+  "epfl_commit": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "pairs_per_seed": 4096,
+  "seeds": [
+    202601,
+    202602,
+    202603,
+    202604
+  ],
+  "circuits": {
+    "adder": {
+      "input_sha256": "60a28c90dc413ab479e07aba13185ae71ab7ffd3fd256c5e631212ee46170bcd",
+      "inputs": 256,
+      "outputs": 129,
+      "cuts": 0,
+      "classes": {},
+      "modes": {
+        "original": {
+          "gates": 1020,
+          "local_score": 0,
+          "transitions": [
+            1807745,
+            1809510,
+            1808742,
+            1809265
+          ],
+          "cec_seconds": 0.125,
+          "cec_log": "ABC command line: \"cec -n input.aig original.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        },
+        "formula": {
+          "gates": 1020,
+          "local_score": 0,
+          "transitions": [
+            1807745,
+            1809510,
+            1808742,
+            1809265
+          ],
+          "cec_seconds": 0.09400000000005093,
+          "cec_log": "ABC command line: \"cec -n input.aig formula.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        },
+        "dag": {
+          "gates": 1020,
+          "local_score": 0,
+          "transitions": [
+            1807745,
+            1809510,
+            1808742,
+            1809265
+          ],
+          "cec_seconds": 0.10899999999946886,
+          "cec_log": "ABC command line: \"cec -n input.aig dag.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        }
+      }
+    },
+    "multiplier": {
+      "input_sha256": "543555652101e587c1d1b18a38eb18dfebcb5f85e63e35c781361aa26888946e",
+      "inputs": 128,
+      "outputs": 128,
+      "cuts": 2967,
+      "classes": {
+        "1ee1": 1,
+        "0357": 180,
+        "007f": 83,
+        "07f8": 1363,
+        "0007": 1302,
+        "001f": 36,
+        "07f0": 1,
+        "01fe": 1
+      },
+      "modes": {
+        "original": {
+          "gates": 27062,
+          "local_score": 1038382,
+          "transitions": [
+            40844736,
+            40811412,
+            40811320,
+            40837865
+          ],
+          "cec_seconds": 0.14000000000032742,
+          "cec_log": "ABC command line: \"cec -n input.aig original.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.01 sec\r\n"
+        },
+        "formula": {
+          "gates": 22930,
+          "local_score": 599998,
+          "transitions": [
+            34999239,
+            34985586,
+            34995495,
+            34998994
+          ],
+          "cec_seconds": 1.094000000000051,
+          "cec_log": "ABC command line: \"cec -n input.aig formula.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent.  Time =     0.97 sec\r\n"
+        },
+        "dag": {
+          "gates": 24232,
+          "local_score": 586978,
+          "transitions": [
+            36150864,
+            36137836,
+            36131071,
+            36162677
+          ],
+          "cec_seconds": 1.1409999999996217,
+          "cec_log": "ABC command line: \"cec -n input.aig dag.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent.  Time =     1.02 sec\r\n"
+        }
+      }
+    },
+    "bar": {
+      "input_sha256": "28a3d895fe2821d4dcd04230751a059cb31ff5e28285a61ff7778cf71fb61da3",
+      "inputs": 135,
+      "outputs": 128,
+      "cuts": 640,
+      "classes": {
+        "0007": 256,
+        "0357": 256,
+        "001b": 62,
+        "001f": 66
+      },
+      "modes": {
+        "original": {
+          "gates": 3336,
+          "local_score": 144880,
+          "transitions": [
+            4415170,
+            4389900,
+            4403358,
+            4397184
+          ],
+          "cec_seconds": 0.07800000000042928,
+          "cec_log": "ABC command line: \"cec -n input.aig original.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        },
+        "formula": {
+          "gates": 3332,
+          "local_score": 131408,
+          "transitions": [
+            4767697,
+            4739692,
+            4754947,
+            4751325
+          ],
+          "cec_seconds": 0.2960000000002765,
+          "cec_log": "ABC command line: \"cec -n input.aig formula.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent.  Time =     0.19 sec\r\n"
+        },
+        "dag": {
+          "gates": 3588,
+          "local_score": 128848,
+          "transitions": [
+            5207329,
+            5177621,
+            5192276,
+            5189891
+          ],
+          "cec_seconds": 0.28099999999994907,
+          "cec_log": "ABC command line: \"cec -n input.aig dag.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent.  Time =     0.21 sec\r\n"
+        }
+      }
+    },
+    "dec": {
+      "input_sha256": "38def606e795975e469273411ee9217bc43656c57e6f6eeda3ea640452fa3443",
+      "inputs": 8,
+      "outputs": 256,
+      "cuts": 0,
+      "classes": {},
+      "modes": {
+        "original": {
+          "gates": 304,
+          "local_score": 0,
+          "transitions": [
+            48188,
+            48048,
+            48120,
+            48168
+          ],
+          "cec_seconds": 0.125,
+          "cec_log": "ABC command line: \"cec -n input.aig original.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        },
+        "formula": {
+          "gates": 304,
+          "local_score": 0,
+          "transitions": [
+            48188,
+            48048,
+            48120,
+            48168
+          ],
+          "cec_seconds": 0.09400000000005093,
+          "cec_log": "ABC command line: \"cec -n input.aig formula.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        },
+        "dag": {
+          "gates": 304,
+          "local_score": 0,
+          "transitions": [
+            48188,
+            48048,
+            48120,
+            48168
+          ],
+          "cec_seconds": 0.06199999999989814,
+          "cec_log": "ABC command line: \"cec -n input.aig dag.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        }
+      }
+    },
+    "priority": {
+      "input_sha256": "9123187c4169189f53f17a84367c4bd5f749b13298f9619ef601c5de4ee90678",
+      "inputs": 128,
+      "outputs": 8,
+      "cuts": 92,
+      "classes": {
+        "0001": 36,
+        "01ef": 52,
+        "001f": 3,
+        "01ab": 1
+      },
+      "modes": {
+        "original": {
+          "gates": 978,
+          "local_score": 21856,
+          "transitions": [
+            1105432,
+            1104016,
+            1101205,
+            1103281
+          ],
+          "cec_seconds": 0.07800000000042928,
+          "cec_log": "ABC command line: \"cec -n input.aig original.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        },
+        "formula": {
+          "gates": 968,
+          "local_score": 20928,
+          "transitions": [
+            938290,
+            937430,
+            934049,
+            935077
+          ],
+          "cec_seconds": 0.07800000000042928,
+          "cec_log": "ABC command line: \"cec -n input.aig formula.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent.  Time =     0.01 sec\r\n"
+        },
+        "dag": {
+          "gates": 1020,
+          "local_score": 20096,
+          "transitions": [
+            1081951,
+            1082790,
+            1077806,
+            1079686
+          ],
+          "cec_seconds": 0.10900000000037835,
+          "cec_log": "ABC command line: \"cec -n input.aig dag.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent.  Time =     0.01 sec\r\n"
+        }
+      }
+    },
+    "router": {
+      "input_sha256": "fe8d13d4efe05fc3400ab8c94c0d1ce07ee24dd2ec106f7ae3d24e962e80efbd",
+      "inputs": 60,
+      "outputs": 30,
+      "cuts": 41,
+      "classes": {
+        "001f": 3,
+        "007f": 4,
+        "0001": 34
+      },
+      "modes": {
+        "original": {
+          "gates": 257,
+          "local_score": 6424,
+          "transitions": [
+            225067,
+            224991,
+            224528,
+            224893
+          ],
+          "cec_seconds": 0.09400000000005093,
+          "cec_log": "ABC command line: \"cec -n input.aig original.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\r\n"
+        },
+        "formula": {
+          "gates": 257,
+          "local_score": 6424,
+          "transitions": [
+            225086,
+            224976,
+            224502,
+            224952
+          ],
+          "cec_seconds": 0.09400000000005093,
+          "cec_log": "ABC command line: \"cec -n input.aig formula.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent.  Time =     0.01 sec\r\n"
+        },
+        "dag": {
+          "gates": 257,
+          "local_score": 6424,
+          "transitions": [
+            277913,
+            277365,
+            276842,
+            277500
+          ],
+          "cec_seconds": 0.07799999999951979,
+          "cec_log": "ABC command line: \"cec -n input.aig dag.blif\".\r\n\r\nCannot open file \"abc.rc\".\r\nCannot open file \"..\\abc.rc\".\r\nCannot open file \"..\\..\\abc.rc\".\r\nNetworks are equivalent.  Time =     0.01 sec\r\n"
+        }
+      }
+    }
+  }
+}

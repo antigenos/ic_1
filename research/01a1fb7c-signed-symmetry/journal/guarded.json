@@ -1,0 +1,253 @@
+{
+  "calibration_seed": 41001,
+  "test_seeds": [
+    51001,
+    51002,
+    51003,
+    51004
+  ],
+  "pairs_per_seed": 4096,
+  "circuits": {
+    "adder": {
+      "original": {
+        "selections": {},
+        "gates": 1020,
+        "transitions": [
+          1810518,
+          1810399,
+          1810339,
+          1808637
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig original-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      },
+      "guard_formula": {
+        "selections": {},
+        "gates": 1020,
+        "transitions": [
+          1810518,
+          1810399,
+          1810339,
+          1808637
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_formula-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      },
+      "guard_all": {
+        "selections": {},
+        "gates": 1020,
+        "transitions": [
+          1810518,
+          1810399,
+          1810339,
+          1808637
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_all-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      }
+    },
+    "multiplier": {
+      "original": {
+        "selections": {
+          "original": 2967
+        },
+        "gates": 27062,
+        "transitions": [
+          40848531,
+          40821546,
+          40838557,
+          40846751
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig original-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.01 sec\n"
+      },
+      "guard_formula": {
+        "selections": {
+          "formula": 1402,
+          "original": 1565
+        },
+        "gates": 22930,
+        "transitions": [
+          34630357,
+          34606275,
+          34627046,
+          34628478
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_formula-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.93 sec\n"
+      },
+      "guard_all": {
+        "selections": {
+          "dag": 37,
+          "original": 1531,
+          "formula": 1399
+        },
+        "gates": 22930,
+        "transitions": [
+          34625282,
+          34601004,
+          34622170,
+          34623358
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_all-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.83 sec\n"
+      }
+    },
+    "bar": {
+      "original": {
+        "selections": {
+          "original": 640
+        },
+        "gates": 3336,
+        "transitions": [
+          4389760,
+          4398162,
+          4407790,
+          4403348
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig original-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      },
+      "guard_formula": {
+        "selections": {
+          "original": 640
+        },
+        "gates": 3336,
+        "transitions": [
+          4389760,
+          4398162,
+          4407790,
+          4403348
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_formula-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      },
+      "guard_all": {
+        "selections": {
+          "original": 640
+        },
+        "gates": 3336,
+        "transitions": [
+          4389760,
+          4398162,
+          4407790,
+          4403348
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_all-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      }
+    },
+    "dec": {
+      "original": {
+        "selections": {},
+        "gates": 304,
+        "transitions": [
+          48082,
+          48100,
+          48262,
+          48080
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig original-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      },
+      "guard_formula": {
+        "selections": {},
+        "gates": 304,
+        "transitions": [
+          48082,
+          48100,
+          48262,
+          48080
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_formula-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      },
+      "guard_all": {
+        "selections": {},
+        "gates": 304,
+        "transitions": [
+          48082,
+          48100,
+          48262,
+          48080
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_all-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      }
+    },
+    "priority": {
+      "original": {
+        "selections": {
+          "original": 92
+        },
+        "gates": 978,
+        "transitions": [
+          1088125,
+          1102703,
+          1101403,
+          1098817
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig original-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      },
+      "guard_formula": {
+        "selections": {
+          "original": 39,
+          "formula": 53
+        },
+        "gates": 970,
+        "transitions": [
+          921276,
+          934184,
+          933411,
+          932291
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_formula-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.01 sec\n"
+      },
+      "guard_all": {
+        "selections": {
+          "original": 39,
+          "formula": 53
+        },
+        "gates": 970,
+        "transitions": [
+          921276,
+          934184,
+          933411,
+          932291
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_all-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.01 sec\n"
+      }
+    },
+    "router": {
+      "original": {
+        "selections": {
+          "original": 41
+        },
+        "gates": 257,
+        "transitions": [
+          225311,
+          224781,
+          224675,
+          225444
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig original-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent after structural hashing.  Time =     0.00 sec\n"
+      },
+      "guard_formula": {
+        "selections": {
+          "original": 36,
+          "formula": 5
+        },
+        "gates": 257,
+        "transitions": [
+          225293,
+          225111,
+          224763,
+          225460
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_formula-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.01 sec\n"
+      },
+      "guard_all": {
+        "selections": {
+          "original": 36,
+          "formula": 5
+        },
+        "gates": 257,
+        "transitions": [
+          225293,
+          225111,
+          224763,
+          225460
+        ],
+        "cec_log": "ABC command line: \"cec -n input.aig guard_all-check.blif\".\n\nCannot open file \"abc.rc\".\nCannot open file \"..\\abc.rc\".\nCannot open file \"..\\..\\abc.rc\".\nNetworks are equivalent.  Time =     0.01 sec\n"
+      }
+    }
+  }
+}
