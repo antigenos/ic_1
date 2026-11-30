@@ -7,7 +7,7 @@ from hashlib import sha256
 import json
 from math import fsum
 from pathlib import Path
-from statistics import median
+from statistics import geometric_mean, median
 import subprocess
 from zipfile import ZipFile
 
@@ -100,9 +100,19 @@ def load_sensitivity(results, inputs, paths):
     return summary
 
 
+def common_wall_times(pairs):
+    """Compare the full times only where both methods returned the same optimum."""
+    ratios = {truth: reference / terminal for truth, (reference, terminal) in sorted(pairs.items())}
+    return dict(reference_s=fsum(reference for reference, _ in pairs.values()),
+                terminal_s=fsum(terminal for _, terminal in pairs.values()),
+                reference_over_terminal_gm=geometric_mean(ratios.values()) if ratios else None,
+                terminal_slower=[truth for truth, ratio in ratios.items() if ratio < 1],
+                ratios=ratios)
+
+
 def compare_frozen(results, *, full_family):
     truths = {r["truth"] for r in results}
-    exact = {r["truth"]:r["optimum"] for r in results if r["outcome"] == "independently_optimal"}
+    exact = {r["truth"]:r for r in results if r["outcome"] == "independently_optimal"}
     comparisons = {}
     with ZipFile(HERE/"final-reproduction.zip") as archive:
         for arm in ("author", "support", "both"):
@@ -110,11 +120,13 @@ def compare_frozen(results, *, full_family):
             old = [json.loads(line) for line in data.splitlines()]
             old_truths = {r["experiment"]["truth"] for r in old}
             assert truths <= old_truths and (not full_family or truths == old_truths)
-            previously = {r["experiment"]["truth"]:r["witness"]["activity"] for r in old
+            previously = {r["experiment"]["truth"]:r for r in old
                           if "witness" in r and r["experiment"]["truth"] in truths}
             common = exact.keys() & previously.keys()
-            assert all(exact[t] == previously[t] for t in common)
+            assert all(exact[t]["optimum"] == previously[t]["witness"]["activity"] for t in common)
+            paired = {t: (previously[t]["wall_s"], exact[t]["capped_elapsed_s"]) for t in common}
             comparisons[arm] = dict(completed=len(previously), common=len(common),
+                                    common_elapsed=common_wall_times(paired),
                                     gained=sorted(exact.keys()-previously.keys()), lost=sorted(previously.keys()-exact.keys()))
     return comparisons
 
@@ -142,9 +154,9 @@ def compare_native(rows, source):
         raise ValueError("Both full experiments must cover every registered truth table")
     comparisons = {}
     for arm, group in arms.items():
-        common = 0
+        paired = {}
         terminal_only, native_only_bound, native_only_timeout = [], [], []
-        for truth, (outcome, _, activity) in sorted(group.items()):
+        for truth, (outcome, elapsed, activity) in sorted(group.items()):
             row = terminal[truth]
             if outcome == "timeout":
                 if row["outcome"] == "independently_optimal":
@@ -152,14 +164,14 @@ def compare_native(rows, source):
             elif row["outcome"] == "independently_optimal":
                 if int(activity) != row["optimum"]:
                     raise ValueError(f"Conflicting returned optima for {truth} {arm}")
-                common += 1
+                paired[truth] = (elapsed, row["capped_elapsed_s"])
             elif row["outcome"] == "no_solution_below_cap":
                 if int(activity) < 433:
                     raise ValueError(f"Native circuit contradicts the independent lower bound for {truth} {arm}")
                 native_only_bound.append(truth)
             else:
                 native_only_timeout.append(truth)
-        comparisons[arm] = dict(common=common, terminal_only=terminal_only,
+        comparisons[arm] = dict(common=len(paired), common_elapsed=common_wall_times(paired), terminal_only=terminal_only,
                                 native_only_terminal_proved_lower_bound=native_only_bound,
                                 native_only_terminal_timed_out=native_only_timeout)
     return comparisons
